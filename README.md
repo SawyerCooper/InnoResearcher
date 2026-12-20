@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/innoresearcher-logo.svg" alt="InnoResearcher Logo" width="52" height="52" />
+
 # InnoResearcher
 
 **Evidence-Grounded Deep Research Agent with Sequential Rolling-Manuscript Synthesis**

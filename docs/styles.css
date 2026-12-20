@@ -184,11 +184,24 @@ a:hover {
   gap: 8px;
 }
 
+.product-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
 .product-name {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 800;
-  letter-spacing: -0.02em;
-  background: linear-gradient(135deg, #3c47e5, #6c77fb);
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.pn-inno {
+  color: #1a2250;
+}
+
+.pn-researcher {
+  background: linear-gradient(135deg, #4753f0, #6f7bfa);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
