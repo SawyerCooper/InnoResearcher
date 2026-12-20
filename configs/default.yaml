@@ -1,0 +1,67 @@
+# Default open-source configuration for InnoResearcher
+# Configure credentials in `.env` (see `.env.example`).
+profile_name: default
+
+models:
+  # Optional stages where extended reasoning/thinking is requested (for models that support it).
+  # Remove or set to [] if using a provider/model that does not accept `extra_body.thinking`.
+  thinking_stages: []
+  lead:
+    base_url: $LLM_BASE_URL
+    api_key_env: LLM_API_KEY
+    model: deepseek-chat
+    max_concurrency: 8
+    max_context_tokens: 128000
+    max_output_tokens: 8192
+    timeout_seconds: 180.0
+    temperature: 0.0
+    thinking_disabled: false
+    reasoning_effort: null
+  worker:
+    base_url: $LLM_BASE_URL
+    api_key_env: LLM_API_KEY
+    model: deepseek-chat
+    max_concurrency: 16
+    max_context_tokens: 64000
+    max_output_tokens: 4096
+    timeout_seconds: 120.0
+    temperature: 0.0
+    thinking_disabled: false
+    reasoning_effort: null
+
+retrieval:
+  default_adapters:
+    - web
+  exa_api_key_env: EXA_API_KEY
+  exa_candidate_limit: 10
+  exa_full_text_limit: 2
+  exa_text_max_characters: 12000
+  exa_http_timeout: 30.0
+  exa_max_retries: 2
+  exa_circuit_failure_threshold: 10
+  http_timeout: 30.0
+  cache_mode: read_write
+  cache_path: cache/retrieval_replay.sqlite
+  excluded_url_patterns: []
+
+evidence:
+  scout_enabled: true
+  scout_query_limit: 4
+  max_rounds: 3
+  fetch_strategy: local_first
+  fetch_timeout_seconds: 10.0
+  fetch_top_k_per_round: 12
+  fetch_max_chars: 16000
+  extract_batch_size: 4
+  react_gap_hunters: 1
+  react_max_steps: 6
+
+research:
+  strategy: standard
+  depth: standard
+  min_sections: 3
+  max_sections: 6
+  write_mode: sequential  # "sequential" (rolling manuscript) or "parallel"
+  writer_max_revisions: 1
+  writer_max_steps: 28
+  writer_max_gap_searches: 0

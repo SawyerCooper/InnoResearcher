@@ -12,11 +12,12 @@
 [![Project Page](https://img.shields.io/badge/Project_Page-Live_Showcase-525ef4?style=for-the-badge)](https://sawyercooper.github.io/InnoResearcher/)
 [![Chinese Page](https://img.shields.io/badge/中文主页-InnoResearcher-7882ff?style=for-the-badge)](https://sawyercooper.github.io/InnoResearcher/?lang=zh)
 [![Backbone](https://img.shields.io/badge/Backbone-DeepSeek--V4.1--Flash-2563eb?style=for-the-badge)](#drb1-corpus-profile)
-[![License](https://img.shields.io/badge/License-Proprietary_(Reports_Open)-0d946e?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-Apache_2.0-0d946e?style=for-the-badge)](LICENSE)
 
 <p>
   <strong>English</strong> &nbsp;|&nbsp;
   <a href="README_zh.md">简体中文</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
   <a href="#system-architecture">Architecture</a> &nbsp;·&nbsp;
   <a href="#drb1-corpus-profile">Corpus Profile</a> &nbsp;·&nbsp;
   <a href="#curated-reports">Curated Reports</a> &nbsp;·&nbsp;
@@ -33,13 +34,44 @@
 
 ## Overview
 
-**InnoResearcher (`DeepSeek-V4.1-Flash`)** is a proprietary, evidence-grounded Deep Research Agent developed at the **Shanghai Institute of AI for Education (iAIE), East China Normal University**. Built to unlock high evidence density and publication-grade synthesis on a lightweight Flash model, InnoResearcher separates initial web reconnaissance, structured evidence harvesting, sequential rolling-manuscript writing, and citation-preserving diff-patch refinement under a strict source-registry whitelist.
+**InnoResearcher (`DeepSeek-V4.1-Flash`)** is an open-source, evidence-grounded Deep Research Agent developed at the **Shanghai Institute of AI for Education (iAIE), East China Normal University**. Built to unlock high evidence density and publication-grade synthesis on a lightweight Flash model, InnoResearcher separates initial web reconnaissance, structured evidence harvesting, sequential rolling-manuscript writing, and citation-preserving diff-patch refinement under a strict source-registry whitelist.
 
-This public repository hosts the **DeepResearch Bench (DRB1)** 100-task submission artifact ([`data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl`](data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl)), all **100 standalone Markdown reports** ([`reports/en/`](reports/en/) & [`reports/zh/`](reports/zh/)), and the interactive **GitHub Pages showcase** ([sawyercooper.github.io/InnoResearcher](https://sawyercooper.github.io/InnoResearcher/)).
+This repository provides the runnable **five-stage `innoresearcher` Python engine** (`src/innoresearcher/`), the **DeepResearch Bench (DRB1)** 100-task submission artifact ([`data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl`](data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl)), all **100 standalone Markdown reports** ([`reports/en/`](reports/en/) & [`reports/zh/`](reports/zh/)), and the interactive **GitHub Pages showcase** ([sawyercooper.github.io/InnoResearcher](https://sawyercooper.github.io/InnoResearcher/)).
 
 > [!NOTE]
 > **Official DRB1 (GPT-5.5 RACE) Evaluation Status:** *Verification In Progress.*  
 > The complete 100-task submission has been delivered to the DeepResearch Bench team for independent 3-run `GPT-5.5` RACE evaluation. Verified official scores will be updated here and on the [project website](https://sawyercooper.github.io/InnoResearcher/) immediately upon confirmation.
+
+---
+
+## Quick Start
+
+InnoResearcher requires **Python 3.12+** and [`uv`](https://docs.astral.sh/uv/) (works with any OpenAI-compatible LLM endpoint such as DeepSeek, OpenAI, OpenRouter, or vLLM):
+
+```bash
+# 1. Install dependencies
+uv sync
+
+# 2. Configure API credentials
+cp .env.example .env
+# Edit .env and set LLM_BASE_URL, LLM_API_KEY, and optionally EXA_API_KEY
+
+# 3. Verify configuration, adapters, and connectivity
+uv run innoresearcher doctor --config configs/default.yaml --env-file .env
+
+# 4. Run an end-to-end research report (sequential rolling-manuscript mode by default)
+uv run innoresearcher run \
+  "Compare utility-scale LFP and sodium-ion grid storage economics in 2025." \
+  --config configs/default.yaml \
+  --env-file .env \
+  --depth quick
+```
+
+**Options at a glance:**
+- `--write-mode sequential|parallel`: Switch between rolling-manuscript sequential synthesis (`sequential`, default) and concurrent section drafting (`parallel`).
+- `--depth quick|standard|deep`: Control multi-round retrieval depth and search budgets.
+- `--from-jsonl <path> --id <n> --export-drb <out.jsonl>`: Load a task from a DRB-format JSONL file and export `{id, prompt, article}`.
+- Offline smoke verification without API keys: `uv run innoresearcher doctor --config configs/default.yaml --skip-live` and `uv sync --extra dev && uv run pytest -q`.
 
 ---
 
@@ -122,6 +154,14 @@ All 6 curated reports below can be read **in full with interactive `[n]` citatio
 
 ```text
 InnoResearcher/
+├── src/innoresearcher/                          # Runnable 5-stage Deep Research Engine (Apache-2.0)
+│   ├── config.py                                # Explicit zero-global-state Pydantic configuration
+│   ├── core/                                    # ModelRouter, source registry, citation resolver & metrics
+│   ├── plugins/retrieval/                       # 13 public retrieval adapters, ReplayCache & WebFetcher
+│   ├── research/                                # 5 composable stages (plan, evidence, synthesize, write, editor)
+│   └── cli/                                     # Typer CLI (`innoresearcher run` & `innoresearcher doctor`)
+├── configs/default.yaml                         # Default OpenAI-compatible & retrieval configuration
+├── tests/                                       # Offline unit & mocked 5-stage E2E test suite
 ├── docs/                                        # GitHub Pages interactive showcase (bilingual EN/ZH)
 │   ├── index.html · styles.css · app.js         # Full-text reader, citation inspector & SVG telemetry
 │   ├── assets/                                  # Brand marks & bilingual vector architecture SVGs
@@ -131,8 +171,9 @@ InnoResearcher/
 ├── reports/
 │   ├── en/                                      # 50 standalone English Markdown reports (051.md–100.md)
 │   └── zh/                                      # 50 standalone Chinese Markdown reports (001.md–050.md)
+├── pyproject.toml · .env.example                # Python 3.12+ packaging & credential template
 ├── README.md · README_zh.md                     # Bilingual repository documentation
-└── LICENSE                                      # Proprietary — Open for Benchmark Verification
+└── LICENSE                                      # Apache License 2.0
 ```
 
 ---
@@ -151,4 +192,4 @@ InnoResearcher is developed within the research ecosystem of the **Shanghai Inst
 }
 ```
 
-The **InnoResearcher** agent implementation, orchestration pipelines, prompts, and source code are **Proprietary** (`All Rights Reserved`). The published DRB1 reports in `data/` and `reports/` are made publicly available for inspection and official benchmark verification; see [`LICENSE`](LICENSE) for full terms.
+Released under the **Apache License 2.0** — see [`LICENSE`](LICENSE) for full details.

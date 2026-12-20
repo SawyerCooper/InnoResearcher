@@ -1,0 +1,32 @@
+# Python / packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+build/
+dist/
+
+# Caches & test artifacts
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local secrets & runtime outputs
+.env
+.env.local
+.env.*.local
+runs/
+cache/
+*.sqlite
+*.sqlite3
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Local IDE metadata
+.sii/

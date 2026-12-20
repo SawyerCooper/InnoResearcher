@@ -12,11 +12,12 @@
 [![中文主页](https://img.shields.io/badge/中文主页-在线交互预览-525ef4?style=for-the-badge)](https://sawyercooper.github.io/InnoResearcher/?lang=zh)
 [![English Page](https://img.shields.io/badge/Project_Page-English-7882ff?style=for-the-badge)](https://sawyercooper.github.io/InnoResearcher/)
 [![Backbone](https://img.shields.io/badge/基座模型-DeepSeek--V4.1--Flash-2563eb?style=for-the-badge)](#drb1-全量语料画像)
-[![License](https://img.shields.io/badge/许可状态-闭源系统_(报告公开核验)-0d946e?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/开源协议-Apache_2.0-0d946e?style=for-the-badge)](LICENSE)
 
 <p>
   <a href="README.md">English</a> &nbsp;|&nbsp;
   <strong>简体中文</strong> &nbsp;·&nbsp;
+  <a href="#快速开始">快速开始</a> &nbsp;·&nbsp;
   <a href="#系统架构">系统架构</a> &nbsp;·&nbsp;
   <a href="#drb1-全量语料画像">语料画像</a> &nbsp;·&nbsp;
   <a href="#精选报告导览">精选报告</a> &nbsp;·&nbsp;
@@ -33,13 +34,44 @@
 
 ## 项目简介
 
-**InnoResearcher（`DeepSeek-V4.1-Flash`）** 是由**华东师范大学上海智能教育研究院（iAIE）**研发的循证驱动深度研究智能体。系统旨在基于轻量级 Flash 基座实现高信息密度与可核验的长篇研究报告合成，将联网初探规划、结构化证据卡猎取、按章 BM25 路由、滚动全文上下文串行撰写与引用守恒局部精修纳入统一的信源白名单契约之中。
+**InnoResearcher（`DeepSeek-V4.1-Flash`）** 是由**华东师范大学上海智能教育研究院（iAIE）**研发并开源的循证驱动深度研究智能体。系统旨在基于轻量级 Flash 基座实现高信息密度与可核验的长篇研究报告合成，将联网初探规划、结构化证据卡猎取、按章 BM25 路由、滚动全文上下文串行撰写与引用守恒局部精修纳入统一的信源白名单契约之中。
 
-本公开仓库完整托管 **DeepResearch Bench（DRB1）** 100 道基准题的官方提交文件（[`data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl`](data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl)）、全部 **100 篇独立可读 Markdown 报告**（[`reports/zh/`](reports/zh/) 与 [`reports/en/`](reports/en/)），以及交互式 **GitHub Pages 项目主页**（[sawyercooper.github.io/InnoResearcher/?lang=zh](https://sawyercooper.github.io/InnoResearcher/?lang=zh)）。
+本公开仓库完整提供可运行的 **5 阶段 `innoresearcher` 开源引擎代码**（`src/innoresearcher/`）、**DeepResearch Bench（DRB1）** 100 道基准题的官方提交文件（[`data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl`](data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl)）、全部 **100 篇独立可读 Markdown 报告**（[`reports/zh/`](reports/zh/) 与 [`reports/en/`](reports/en/)），以及交互式 **GitHub Pages 项目主页**（[sawyercooper.github.io/InnoResearcher/?lang=zh](https://sawyercooper.github.io/InnoResearcher/?lang=zh)）。
 
 > [!NOTE]
 > **DRB1 官方评测状态（`GPT-5.5 RACE`）：** *官方独立复核进行中。*  
 > 全量 100 题报告已提交至 DeepResearch Bench 官方团队进行 3 轮 `GPT-5.5` RACE 独立打分取平均，正式成绩确认后将第一时间同步更新至本页与[项目主页](https://sawyercooper.github.io/InnoResearcher/?lang=zh)。
+
+---
+
+## 快速开始
+
+InnoResearcher 基于 **Python 3.12+** 与 [`uv`](https://docs.astral.sh/uv/)，兼容任意 OpenAI 协议大模型接口（DeepSeek、OpenAI、OpenRouter、vLLM 等）：
+
+```bash
+# 1. 安装依赖
+uv sync
+
+# 2. 配置环境变量与密钥
+cp .env.example .env
+# 编辑 .env，填入 LLM_BASE_URL、LLM_API_KEY（推荐同时配置 EXA_API_KEY）
+
+# 3. 连通性与适配器体检
+uv run innoresearcher doctor --config configs/default.yaml --env-file .env
+
+# 4. 运行端到端深度研究报告生成（默认采用顺序滚动全文上下文模式）
+uv run innoresearcher run \
+  "对比 2025 年公用事业级磷酸铁锂与钠离子电网储能的经济性与可靠性。" \
+  --config configs/default.yaml \
+  --env-file .env \
+  --depth quick
+```
+
+**常用参数：**
+- `--write-mode sequential|parallel`：在顺序滚动上下文撰写（`sequential`，默认）与章节并行撰写（`parallel`）之间切换。
+- `--depth quick|standard|deep`：调节多轮检索深度与预算档位。
+- `--from-jsonl <path> --id <n> --export-drb <out.jsonl>`：直接从 DRB 格式 JSONL 读题并导出 `{id, prompt, article}`。
+- 无 API Key 离线自检：`uv run innoresearcher doctor --config configs/default.yaml --skip-live` 及 `uv sync --extra dev && uv run pytest -q`。
 
 ---
 
@@ -122,6 +154,14 @@
 
 ```text
 InnoResearcher/
+├── src/innoresearcher/                          # 可运行 5 阶段深度研究引擎源码（Apache-2.0）
+│   ├── config.py                                # 零全局状态的显式 Pydantic 配置模型
+│   ├── core/                                    # 分级模型路由、信源注册表、引用解析与报告诊断
+│   ├── plugins/retrieval/                       # 13 个公开检索适配器、ReplayCache 与网页抓取器
+│   ├── research/                                # 5 阶段流水线（规划、取证、蓝图、滚动撰写、精修）
+│   └── cli/                                     # 命令行入口（`innoresearcher run` / `doctor`）
+├── configs/default.yaml                         # 通用 OpenAI 兼容模型与检索默认配置
+├── tests/                                       # 离线单元测试与 5 阶段 Mock 端到端测试集
 ├── docs/                                        # GitHub Pages 中英双语交互展示站
 │   ├── index.html · styles.css · app.js         # 完整全文阅读器、引用核验器与 SVG 数据图
 │   ├── assets/                                  # 品牌徽标与中/英双语矢量架构图
@@ -131,8 +171,9 @@ InnoResearcher/
 ├── reports/
 │   ├── zh/                                      # 50 篇独立中文 Markdown 报告（001.md–050.md）
 │   └── en/                                      # 50 篇独立英文 Markdown 报告（051.md–100.md）
+├── pyproject.toml · .env.example                # Python 3.12+ 打包配置与密钥模板
 ├── README.md · README_zh.md                     # 中英双语仓库说明文档
-└── LICENSE                                      # 闭源展示与评测核验许可声明
+└── LICENSE                                      # Apache License 2.0 开源协议
 ```
 
 ---
@@ -151,4 +192,4 @@ InnoResearcher 孵化于**华东师范大学上海智能教育研究院（iAIE�
 }
 ```
 
-**InnoResearcher** 核心系统实现、提示词与源代码为**闭源专有资产（All Rights Reserved）**；本仓库 `data/` 与 `reports/` 中的 DRB1 报告公开供学术查阅与官方榜单核验，详见 [`LICENSE`](LICENSE)。
+本项目基于 **Apache License 2.0** 开源发布，详见 [`LICENSE`](LICENSE)。
