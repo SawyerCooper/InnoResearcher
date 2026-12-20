@@ -1,8 +1,8 @@
 {
   "system_name": "InnoResearcher (DeepSeek-V4.1-Flash)",
   "backbone": "DeepSeek-V4.1-Flash",
-  "institution_en": "Shanghai Institute of AI for Education, East China Normal University",
-  "institution_zh": "华东师范大学 · 上海智能教育研究院",
+  "institution_en": "Shanghai Institute of AI for Education (iAIE), East China Normal University",
+  "institution_zh": "华东师范大学 · 上海智能教育研究院 (iAIE)",
   "repository_url": "https://github.com/SawyerCooper/InnoResearcher",
   "pages_url": "https://sawyercooper.github.io/InnoResearcher/",
   "official_drb1_gpt55": {

@@ -1,9 +1,10 @@
 /* ==========================================================================
-   InnoResearcher Interactive Showcase Controller
+   InnoResearcher V2 Interactive Showcase Controller
    - Bilingual EN / ZH engine (?lang=zh|en, localStorage, circular FAB)
-   - Interactive 6-report Workspace Viewer with clickable [n] citation inspector
-   - Pure-SVG Dark Telemetry Charts (official GPT-5.5 slot + 22-domain coverage)
-   - Searchable 100-task DRB1 Corpus Explorer
+   - Full-Report On-Demand Workspace Viewer (clickable outline jump, full
+     120-369 citation inspector + numeric jump, fullscreen reading mode)
+   - Bilingual Vector SVG Architecture Diagram + Zoom Lightbox
+   - Pure-SVG Dark Telemetry Charts + Searchable 100-task DRB1 Explorer
    ========================================================================== */
 
 (() => {
@@ -13,9 +14,7 @@
 
   const I18N = {
     en: {
-      page_title: "InnoResearcher — Evidence-Grounded Deep Research Agent | SAIE, ECNU",
-      brand_inst_primary: "Shanghai Institute of AI for Education",
-      brand_inst_sub: "East China Normal University",
+      page_title: "InnoResearcher — Evidence-Grounded Deep Research Agent | iAIE, ECNU",
       nav_overview: "Overview",
       nav_architecture: "Architecture",
       nav_capabilities: "Capabilities",
@@ -29,14 +28,18 @@
         "InnoResearcher autonomously decomposes complex research questions, harvests and structures hundreds of primary sources, and synthesizes publication-grade reports with strict whitelist citation traceability.",
       hero_cta_primary: "Explore 100 Reports",
       hero_cta_secondary: "Inspect DRB1 JSONL",
-      ws_open_full: "Full Markdown on GitHub",
-      ws_sidebar_title: "Curated Showcase (6)",
+      ws_expand: "Fullscreen",
+      ws_collapse: "Exit Fullscreen",
+      ws_open_full: "Raw .md on GitHub",
+      ws_sidebar_title: "Curated Full Reports (6)",
       filter_all: "All",
-      ws_sidebar_note: "Click any [n] citation pill inside the report to verify its registered source.",
+      ws_sidebar_note:
+        "Scroll full reports, click any outline heading to jump, or click any [n] citation to verify its source.",
+      ws_complete_badge: "Complete Full Text",
       ws_prompt_label: "DRB1 Research Prompt",
-      ws_excerpt_note:
-        "Interactive preview displays the executive summary and opening analysis with tables. Read the complete report and full bibliography on GitHub.",
-      ws_read_complete: "Read Complete Report",
+      ws_complete_note:
+        "End of complete report. All numbered inline citations resolve against the registered bibliography in the right inspector.",
+      ws_open_github_file: "Open Raw Markdown on GitHub",
       ws_inspector_metrics: "Report Grounding Profile",
       kpi_sources: "Unique Sources",
       kpi_cards: "Evidence Cards",
@@ -44,51 +47,19 @@
       kpi_table_rows: "Table Rows",
       ws_inspector_cite: "Verified Citation Inspector",
       ws_verify_source: "Verify Original Source ↗",
-      ws_inspector_outline: "Full Report Outline",
+      ws_cite_jump_ph: "Jump #…",
+      ws_inspector_outline: "Jump to Chapter",
       stat_completion: "DRB1 Completion (50 EN + 50 ZH)",
       stat_sources: "Mean Unique Sources / Report",
       stat_cards: "Mean Evidence Cards / Report",
       stat_grounding: "Whitelist Grounding · 0 ID Leaks",
-      arch_title: "Five-Stage Synergy for Verifiable Deep Research",
+      arch_title: "End-to-End Evidence-Grounded Architecture",
       arch_subtitle:
-        "InnoResearcher separates evidence discovery, structured allocation, rolling manuscript composition, and citation-preserving refinement so every claim remains auditable back to primary sources.",
-      arch_rail_refine: "Verification & Polish",
-      arch_s5_title: "Stage 5 · Citation-Preserving Refinement Layer",
-      arch_s5_a: "Targeted Diff-Patch Editor",
-      arch_s5_a_sub: "Localized structural & readability edits without full-doc rewrites",
-      arch_s5_conn: "Whitelist Guard",
-      arch_s5_b: "Cross-Chapter Consistency Audit",
-      arch_s5_b_sub: "Zero dropped unique citations & strict numeric alignment",
-      arch_rail_synth: "Synthesis Engine",
-      arch_s4_title: "Stage 4 · Sequential Rolling-Manuscript Layer",
-      arch_s4_a: "Context-Aware Sequential Writer",
-      arch_s4_a_sub: "Maintains prior manuscript awareness across chapters",
-      arch_s4_conn: "Rolling Context",
-      arch_s4_b: "Structured Analytical Synthesis",
-      arch_s4_b_sub: "High-density comparison tables & multi-source aggregation",
-      arch_rail_plan: "Evidence Routing",
-      arch_s3_title: "Stage 3 · Evidence Allocation & Blueprinting Layer",
-      arch_s3_a: "Hierarchical Report Blueprint",
-      arch_s3_a_sub: "Task-adaptive section architecture & coverage plan",
-      arch_s3_conn: "Relevance Ranking",
-      arch_s3_b: "Section Evidence Routing",
-      arch_s3_b_sub: "Ranked primary & supporting cards mapped to each chapter",
-      arch_rail_hunt: "Acquisition Layer",
-      arch_s2_title: "Stage 2 · Multi-Round Evidence Hunting & Extraction",
-      arch_s2_a: "Broad Retrieval & Saturation Gate",
-      arch_s2_a_sub: "Iterative web/PDF exploration with gap-driven follow-ups",
-      arch_s2_conn: "Source Registry",
-      arch_s2_b: "Structured Evidence Cards",
-      arch_s2_b_sub: "Quantitative findings & verifiable claims bound to source IDs",
-      arch_rail_found: "Research Framing",
-      arch_s1_title: "Stage 1 · Adaptive Planning & Initial Scout",
-      arch_s1_a: "Domain-Aware Query Decomposition",
-      arch_s1_a_sub: "Identifies core analytical dimensions & scope boundaries",
-      arch_s1_conn: "Scout Feedback",
-      arch_s1_b: "Fail-Open Retrieval & Traceable Logging",
-      arch_s1_b_sub: "Resilient web/PDF ingestion with lossless trajectory records",
+        "InnoResearcher decouples scout-first planning, multi-round evidence card harvesting with BM25 section routing, and sequential rolling-manuscript synthesis guarded by a citation-preserving diff-patch editor.",
+      arch_fig_tag: "System Overview · Stages 1–5",
+      arch_zoom: "Click to Zoom",
       arch_caption:
-        "Adaptive Framing · Multi-Round Acquisition · Evidence Routing · Rolling Synthesis · Citation-Preserving Refinement",
+        "Adaptive Framing · Multi-Round Acquisition · BM25 Evidence Routing · Sequential Rolling Synthesis · Citation-Preserving Diff-Patch",
       sum1_tag: "Evidence Grounding",
       sum1_title: "Built on Registered Sources",
       sum1_desc:
@@ -103,7 +74,7 @@
         "Engineered on DeepSeek-V4.1-Flash to deliver an average of 183.1 unique sources and 360.9 evidence cards per task across all 22 DRB1 domains without frontier-model cost bloat.",
       caps_title_sub: "Engineered for Verifiable Research Depth",
       caps_intro:
-        "Developed at the Shanghai Institute of AI for Education (ECNU), InnoResearcher pairs a lightweight DeepSeek-V4.1-Flash backbone with disciplined evidence routing, sequential synthesis, and hard citation contracts—achieving 100/100 clean completion on DeepResearch Bench (DRB1).",
+        "Developed at the Shanghai Institute of AI for Education (iAIE, ECNU), InnoResearcher pairs a lightweight DeepSeek-V4.1-Flash backbone with disciplined evidence routing, sequential synthesis, and hard citation contracts—achieving 100/100 clean completion on DeepResearch Bench (DRB1).",
       pil1_title: "Strict Whitelist Citation Traceability",
       pil1_desc:
         "18,308 total reference entries verified across 100 tasks with zero internal-ID leaks, zero inline URL clutter, and a 0.9999 mean structural grounding score.",
@@ -143,7 +114,7 @@
       eco_tag: "「启创·InnoSpark」 Intelligent Education Ecosystem",
       eco_title: "Connecting Foundation Models, Verifiable Knowledge & Research Agents",
       eco_desc:
-        "InnoResearcher is developed within the research ecosystem of the Shanghai Institute of AI for Education (ECNU), complementing the 「启创·InnoSpark」 suite of educational foundation models, knowledge engines, and agent platforms.",
+        "InnoResearcher is developed within the research ecosystem of the Shanghai Institute of AI for Education (iAIE, ECNU), complementing the 「启创·InnoSpark」 suite of educational foundation models, knowledge engines, and agent platforms.",
       eco_c1_role: "Foundation Model",
       eco_c1_desc: "Education-specialized foundation LLM built for pedagogy, reasoning, and personalized learning.",
       eco_c2_role: "Knowledge Engine",
@@ -155,22 +126,24 @@
       meta_title: "Benchmark Submission Profile",
       meta_k1: "System Name",
       meta_k2: "Institution",
-      meta_v2: "Shanghai Institute of AI for Education, East China Normal University",
+      meta_v2: "Shanghai Institute of AI for Education (iAIE), East China Normal University",
       meta_k3: "License / Code Status",
       meta_v3: "Proprietary (Closed-Source System; 100 DRB1 Reports Open for Verification)",
       meta_k4: "Submission Artifact",
       bib_title: "Citation",
       bib_copy: "Copy BibTeX",
       bib_copied: "Copied!",
-      footer_org: "Shanghai Institute of AI for Education, East China Normal University (ECNU)",
+      footer_org: "Shanghai Institute of AI for Education (iAIE), East China Normal University (ECNU)",
       footer_repo: "GitHub Repository",
       footer_contact: "Contact / Issues",
       footer_innospark: "InnoSpark Ecosystem",
+      dyn_loading_report: "Loading complete report…",
+      dyn_tail_summary: (n) =>
+        `End of complete report · All ${n} registered references can be verified via inline [n] pills or the right inspector.`,
       dyn_showing: (n, total) => `Showing ${n} of ${total} reports`,
-      dyn_preview: "Preview",
-      dyn_read_md: "Read .md ↗",
+      dyn_preview: "Read Full",
+      dyn_read_md: "Raw .md ↗",
       dyn_sources_unit: (n) => `${n} sources`,
-      dyn_pending_slot: "Awaiting 3-run official average",
       dyn_en_body: "EN Mean Body (50)",
       dyn_zh_body: "ZH Mean Body (50)",
       dyn_total_refs: "Total Ref Entries",
@@ -183,9 +156,7 @@
       dim_read: "Readability",
     },
     zh: {
-      page_title: "InnoResearcher — 循证驱动的长程深度研究智能体 | 华东师范大学上海智能教育研究院",
-      brand_inst_primary: "上海智能教育研究院",
-      brand_inst_sub: "华东师范大学 · ECNU",
+      page_title: "InnoResearcher — 循证驱动的长程深度研究智能体 | 华东师范大学上海智能教育研究院 (iAIE)",
       nav_overview: "总览",
       nav_architecture: "系统架构",
       nav_capabilities: "核心能力",
@@ -199,14 +170,16 @@
         "InnoResearcher 面向复杂研究议题自主完成规划拆解、百篇级一手信源广域采集与结构化抽取，以严格白名单溯源契约合成高信息密度长篇研究报告。",
       hero_cta_primary: "浏览 100 篇完整报告",
       hero_cta_secondary: "查看 DRB1 官方 JSONL",
-      ws_open_full: "在 GitHub 查看全文",
-      ws_sidebar_title: "精选工作台样例（6 篇）",
+      ws_expand: "全屏阅读",
+      ws_collapse: "退出全屏",
+      ws_open_full: "GitHub 原始 .md",
+      ws_sidebar_title: "精选全文工作台（6 篇）",
       filter_all: "全部",
-      ws_sidebar_note: "点击正文中的任意 [n] 引用徽章，即可在右侧即时核验原始来源与链接。",
+      ws_sidebar_note: "支持自由滚动阅读全文、点击右侧大纲直达对应章节，或点击任意 [n] 核验原始来源。",
+      ws_complete_badge: "完整全文",
       ws_prompt_label: "DRB1 原始研究题目",
-      ws_excerpt_note:
-        "交互窗口展示执行摘要与开篇核心分析（含定量对比表）。点击右侧按钮可在 GitHub 查阅完整正文与全部参考文献。",
-      ws_read_complete: "阅读完整报告",
+      ws_complete_note: "已到达本篇报告末尾，全文所有编号引用均可点击并在右侧溯源核验。",
+      ws_open_github_file: "在 GitHub 查看原始 Markdown",
       ws_inspector_metrics: "本篇循证画像",
       kpi_sources: "独立来源数",
       kpi_cards: "结构化证据卡",
@@ -214,50 +187,18 @@
       kpi_table_rows: "表格总行数",
       ws_inspector_cite: "引用溯源核验器",
       ws_verify_source: "核验原始网页 ↗",
-      ws_inspector_outline: "全文大纲目录",
+      ws_cite_jump_ph: "跳转编号…",
+      ws_inspector_outline: "章节目录直达",
       stat_completion: "DRB1 全量完成（50 中 + 50 英）",
       stat_sources: "篇均独立可核验信息源",
       stat_cards: "篇均结构化证据卡",
       stat_grounding: "白名单引用闭环 · 0 内部泄露",
-      arch_title: "五阶段协同，构建可核验的深度研究流水线",
+      arch_title: "端到端循证深度研究架构",
       arch_subtitle:
-        "将议题规划、证据猎取、结构化路由、滚动上下文串行撰写与引用守恒局部精修清晰解耦，确保万字级长报告在信息密度、篇章连贯与事实溯源之间达成平衡。",
-      arch_rail_refine: "核验与精修",
-      arch_s5_title: "阶段 5 · 引用守恒局部精修层",
-      arch_s5_a: "定向 Diff-Patch 编审器",
-      arch_s5_a_sub: "避免整篇重写失真，精准修复衔接与可读性",
-      arch_s5_conn: "白名单锁",
-      arch_s5_b: "跨章一致性审计",
-      arch_s5_b_sub: "零有效引用丢失与关键数值口径校验",
-      arch_rail_synth: "长文合成引擎",
-      arch_s4_title: "阶段 4 · 滚动上下文串行撰写层",
-      arch_s4_a: "全文记忆串行写手",
-      arch_s4_a_sub: "逐章可见前文已落盘内容，根治孤岛式重复",
-      arch_s4_conn: "滚动上下文",
-      arch_s4_b: "高密度分析合成",
-      arch_s4_b_sub: "多源聚合论证与结构化定量对比表构建",
-      arch_rail_plan: "证据路由层",
-      arch_s3_title: "阶段 3 · 证据分配与章节蓝图层",
-      arch_s3_a: "自适应分层研究蓝图",
-      arch_s3_a_sub: "按任务体裁动态规划章节骨架与覆盖重心",
-      arch_s3_conn: "相关性排序",
-      arch_s3_b: "按章证据定向路由",
-      arch_s3_b_sub: "将主责卡与支撑卡精准映射至目标子章节",
-      arch_rail_hunt: "信源采集层",
-      arch_s2_title: "阶段 2 · 多轮广域猎取与证据抽取",
-      arch_s2_a: "广域检索与饱和度控制",
-      arch_s2_a_sub: "面向信息缺口的多轮网页/PDF 深度探索",
-      arch_s2_conn: "注册信源库",
-      arch_s2_b: "结构化证据卡沉淀",
-      arch_s2_b_sub: "提取带定量数据与来源 ID 绑定的原子证据",
-      arch_rail_found: "研究框架层",
-      arch_s1_title: "阶段 1 · 自适应规划与初探",
-      arch_s1_a: "学科感知问题拆解",
-      arch_s1_a_sub: "明确核心分析维度、评价基准与边界约束",
-      arch_s1_conn: "初探反馈",
-      arch_s1_b: "容错抓取与全链路记录",
-      arch_s1_b_sub: "高鲁棒文档解析与无损轨迹沉淀",
-      arch_caption: "自适应规划 · 多轮广域采集 · 定向证据路由 · 滚动串行合成 · 引用守恒精修",
+        "将先初探后规划、多轮广域证据卡猎取与 BM25 按章路由、以及滚动上下文串行撰写与白名单 Diff-Patch 精修清晰解耦，确保每条结论皆可追溯至一手信源。",
+      arch_fig_tag: "系统总览 · 阶段 1–5",
+      arch_zoom: "点击放大",
+      arch_caption: "自适应规划 · 多轮广域采集 · BM25 证据路由 · 滚动串行合成 · 引用守恒 Diff-Patch",
       sum1_tag: "循证底座",
       sum1_title: "全部立足真实注册信源",
       sum1_desc:
@@ -272,7 +213,7 @@
         "基于 DeepSeek-V4.1-Flash 轻量模型即可在 22 个学科实现篇均 183.1 独立来源与 360.9 张证据卡的高覆盖交付。",
       caps_title_sub: "以确定性工程约束守住研究深度",
       caps_intro:
-        "InnoResearcher 由华东师范大学上海智能教育研究院团队研发，在轻量级 DeepSeek-V4.1-Flash 基座上融合严谨证据路由、滚动长文合成与硬性引用契约，在 DeepResearch Bench（DRB1）全部 100 题实现零编审错误交付。",
+        "InnoResearcher 由华东师范大学上海智能教育研究院（iAIE）团队研发，在轻量级 DeepSeek-V4.1-Flash 基座上融合严谨证据路由、滚动长文合成与硬性引用契约，在 DeepResearch Bench（DRB1）全部 100 题实现零编审错误交付。",
       pil1_title: "严格白名单引用溯源",
       pil1_desc:
         "100 篇报告累计沉淀 18,308 条有效参考文献条目，零内部标记泄露、正文零裸 URL，结构化溯源得分均值达 0.9999。",
@@ -312,7 +253,7 @@
       eco_tag: "「启创·InnoSpark」智能教育生态",
       eco_title: "贯通模型、知识与智能体，赋能智能教育与学术研究",
       eco_desc:
-        "InnoResearcher 孵化于华东师范大学上海智能教育研究院，与「启创·InnoSpark」教育大模型、知识引擎及智能体平台协同演进，将可核验深度研究能力延伸至教育研究与通用科研场景。",
+        "InnoResearcher 孵化于华东师范大学上海智能教育研究院（iAIE），与「启创·InnoSpark」教育大模型、知识引擎及智能体平台协同演进，将可核验深度研究能力延伸至教育研究与通用科研场景。",
       eco_c1_role: "教育大模型",
       eco_c1_desc: "面向育人导向、教学推理与个性化学习的垂直教育大模型基座。",
       eco_c2_role: "教育知识引擎",
@@ -324,22 +265,24 @@
       meta_title: "DRB1 榜单投递元信息",
       meta_k1: "系统名称",
       meta_k2: "所属单位",
-      meta_v2: "华东师范大学 上海智能教育研究院",
+      meta_v2: "华东师范大学 上海智能教育研究院（iAIE）",
       meta_k3: "开放与许可状态",
       meta_v3: "闭源系统（Proprietary）；DRB1 全量 100 篇报告公开供查阅与评测核验",
       meta_k4: "官方提交文件",
       bib_title: "引用方式",
       bib_copy: "复制 BibTeX",
       bib_copied: "已复制！",
-      footer_org: "华东师范大学 上海智能教育研究院（SAIE, ECNU）",
+      footer_org: "华东师范大学 上海智能教育研究院（iAIE, ECNU）",
       footer_repo: "GitHub 仓库",
       footer_contact: "交流与反馈 (Issues)",
       footer_innospark: "启创·InnoSpark 官网",
+      dyn_loading_report: "正在按需加载完整报告全文…",
+      dyn_tail_summary: (n) =>
+        `已阅读至全文末尾 · 本篇全部 ${n} 条已登记参考文献均可通过正文 [n] 或右侧核验器溯源查证。`,
       dyn_showing: (n, total) => `当前显示 ${n} / ${total} 篇报告`,
-      dyn_preview: "工作台预览",
-      dyn_read_md: "查看 .md ↗",
+      dyn_preview: "工作台读全文",
+      dyn_read_md: "原始 .md ↗",
       dyn_sources_unit: (n) => `${n} 独立源`,
-      dyn_pending_slot: "等待官方 3 轮均值",
       dyn_en_body: "英文篇均正文 (50 篇)",
       dyn_zh_body: "中文篇均正文 (50 篇)",
       dyn_total_refs: "累计有效参考文献",
@@ -359,6 +302,10 @@
     sampleFilter: "all",
     activeSampleId: 71,
     activeCiteIdx: null,
+    activeOutlineIdx: 0,
+    wsExpanded: false,
+    wsLoadSeq: 0,
+    fullCache: Object.create(null),
     showAllDomains: false,
     catLang: "all",
     catDomain: "all",
@@ -388,6 +335,14 @@
     return "en";
   }
 
+  function syncArchitectureAssets() {
+    const src = state.lang === "zh" ? "assets/architecture-zh.svg" : "assets/architecture-en.svg";
+    const img = $("#arch-diagram-img");
+    const lbImg = $("#arch-lightbox-img");
+    if (img) img.src = src;
+    if (lbImg) lbImg.src = src;
+  }
+
   function applyStaticI18n() {
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
     document.title = t("page_title");
@@ -405,11 +360,15 @@
     if (toggleBtn) {
       toggleBtn.textContent = state.showAllDomains ? t("dc2_show_top") : t("dc2_show_all");
     }
+    const expLbl = $("#ws-expand-label");
+    if (expLbl) {
+      expLbl.textContent = state.wsExpanded ? t("ws_collapse") : t("ws_expand");
+    }
+    syncArchitectureAssets();
   }
 
-  /* ---------- Safe Inline Markdown Renderer (Zero Raw HTML Injection) ---------- */
+  /* ---------- Safe Fast Markdown Renderer (DocumentFragment, Zero Raw HTML) ---------- */
   function appendInlineNodes(parent, text, refsMap) {
-    // Tokenize **bold**, `code`, and [12] citations
     const tokenRe = /(\*\*[^*]+\*\*|`[^`]+`|\[\d+\])/g;
     let last = 0;
     let m;
@@ -448,32 +407,52 @@
   }
 
   function renderMarkdownTo(container, md, refsMap) {
-    container.textContent = "";
+    const frag = document.createDocumentFragment();
     const lines = md.split("\n");
     let i = 0;
+    let h2Index = 0;
+
     while (i < lines.length) {
-      const line = lines[i];
-      const trimmed = line.trim();
+      const trimmed = lines[i].trim();
       if (!trimmed) {
         i++;
         continue;
       }
-      // Headings
+      if (trimmed.startsWith("#### ")) {
+        const h4 = document.createElement("h4");
+        appendInlineNodes(h4, trimmed.slice(5).trim(), refsMap);
+        frag.appendChild(h4);
+        i++;
+        continue;
+      }
       if (trimmed.startsWith("### ")) {
         const h3 = document.createElement("h3");
         appendInlineNodes(h3, trimmed.slice(4).trim(), refsMap);
-        container.appendChild(h3);
+        frag.appendChild(h3);
         i++;
         continue;
       }
       if (trimmed.startsWith("## ")) {
         const h2 = document.createElement("h2");
+        h2.id = `ws-sec-${h2Index}`;
+        h2.dataset.secIdx = String(h2Index);
+        h2Index++;
         appendInlineNodes(h2, trimmed.slice(3).trim(), refsMap);
-        container.appendChild(h2);
+        frag.appendChild(h2);
         i++;
         continue;
       }
-      // Markdown Table
+      if (trimmed.startsWith("> ")) {
+        const bq = document.createElement("blockquote");
+        const qLines = [];
+        while (i < lines.length && lines[i].trim().startsWith("> ")) {
+          qLines.push(lines[i].trim().slice(2));
+          i++;
+        }
+        appendInlineNodes(bq, qLines.join(" "), refsMap);
+        frag.appendChild(bq);
+        continue;
+      }
       if (
         trimmed.startsWith("|") &&
         i + 1 < lines.length &&
@@ -521,10 +500,9 @@
         });
         table.appendChild(tbody);
         wrap.appendChild(table);
-        container.appendChild(wrap);
+        frag.appendChild(wrap);
         continue;
       }
-      // Unordered List
       if (/^[-*]\s+/.test(trimmed)) {
         const ul = document.createElement("ul");
         while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
@@ -533,10 +511,25 @@
           ul.appendChild(li);
           i++;
         }
-        container.appendChild(ul);
+        frag.appendChild(ul);
         continue;
       }
-      // Paragraph (accumulate consecutive non-special lines)
+      if (/^\d+\.\s+/.test(trimmed)) {
+        const ol = document.createElement("ol");
+        while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+          const li = document.createElement("li");
+          appendInlineNodes(li, lines[i].trim().replace(/^\d+\.\s+/, ""), refsMap);
+          ol.appendChild(li);
+          i++;
+        }
+        frag.appendChild(ol);
+        continue;
+      }
+      if (trimmed === "---" || trimmed === "***") {
+        frag.appendChild(document.createElement("hr"));
+        i++;
+        continue;
+      }
       const paraLines = [trimmed];
       i++;
       while (
@@ -544,20 +537,30 @@
         lines[i].trim() &&
         !lines[i].trim().startsWith("#") &&
         !lines[i].trim().startsWith("|") &&
-        !/^[-*]\s+/.test(lines[i].trim())
+        !lines[i].trim().startsWith("> ") &&
+        !/^[-*]\s+/.test(lines[i].trim()) &&
+        !/^\d+\.\s+/.test(lines[i].trim())
       ) {
         paraLines.push(lines[i].trim());
         i++;
       }
       const p = document.createElement("p");
       appendInlineNodes(p, paraLines.join(" "), refsMap);
-      container.appendChild(p);
+      frag.appendChild(p);
     }
+
+    container.textContent = "";
+    container.appendChild(frag);
   }
 
-  /* ---------- Interactive Hero Workspace ---------- */
+  /* ---------- Interactive Full-Report Workspace ---------- */
   function getActiveSample() {
     return state.samples.find((s) => s.id === state.activeSampleId) || state.samples[0] || null;
+  }
+
+  function getActiveFullData() {
+    const s = getActiveSample();
+    return s ? state.fullCache[s.id] || null : null;
   }
 
   function renderSampleList() {
@@ -575,6 +578,7 @@
         state.userPickedSample = true;
         state.activeSampleId = s.id;
         state.activeCiteIdx = null;
+        state.activeOutlineIdx = 0;
         renderWorkspace();
       });
 
@@ -602,10 +606,10 @@
   }
 
   function selectCitation(numStr) {
-    const sample = getActiveSample();
-    if (!sample || !sample.references || !sample.references[numStr]) return;
-    state.activeCiteIdx = numStr;
-    const ref = sample.references[numStr];
+    const full = getActiveFullData();
+    if (!full || !full.references || !full.references[String(numStr)]) return;
+    state.activeCiteIdx = String(numStr);
+    const ref = full.references[state.activeCiteIdx];
 
     $("#ins-cite-badge").textContent = `[${ref.idx}]`;
     $("#ins-cite-title").textContent = ref.title;
@@ -616,15 +620,58 @@
       // keep raw url
     }
     $("#ins-cite-host").textContent = host;
-    const urlEl = $("#ins-cite-url");
-    urlEl.href = ref.url;
+    $("#ins-cite-url").href = ref.url;
+
+    const jumpInput = $("#ins-cite-jump");
+    if (jumpInput && document.activeElement !== jumpInput) {
+      jumpInput.value = String(ref.idx);
+    }
 
     $$(".cite-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.cite === String(numStr));
+      b.classList.toggle("active", b.dataset.cite === state.activeCiteIdx);
     });
   }
 
-  function renderWorkspace() {
+  function setActiveOutline(idx) {
+    state.activeOutlineIdx = idx;
+    $$(".outline-btn").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.secIdx) === idx);
+    });
+  }
+
+  function renderOutline(sample) {
+    const ol = $("#ins-outline");
+    ol.textContent = "";
+    (sample.outline || []).forEach((heading, idx) => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "outline-btn" + (idx === state.activeOutlineIdx ? " active" : "");
+      btn.dataset.secIdx = String(idx);
+
+      const numSpan = document.createElement("span");
+      numSpan.className = "outline-num";
+      numSpan.textContent = `${idx + 1}.`;
+      const txtSpan = document.createElement("span");
+      txtSpan.textContent = heading;
+      btn.append(numSpan, txtSpan);
+
+      btn.addEventListener("click", () => {
+        const target = $(`#ws-sec-${idx}`);
+        const scroller = $("#ws-doc-scroll");
+        if (target && scroller) {
+          const top = target.offsetTop - scroller.offsetTop - 12;
+          scroller.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          setActiveOutline(idx);
+        }
+      });
+
+      li.appendChild(btn);
+      ol.appendChild(li);
+    });
+  }
+
+  async function renderWorkspace() {
     renderSampleList();
     const sample = getActiveSample();
     if (!sample) return;
@@ -640,20 +687,51 @@
     $("#ws-doc-title").textContent = sample.title;
     $("#ws-doc-prompt").textContent = sample.prompt;
 
-    const bodyEl = $("#ws-doc-body");
-    renderMarkdownTo(bodyEl, sample.excerpt_md, sample.references);
-    $(".ws-document").scrollTop = 0;
-
     $("#ins-sources").textContent = String(sample.unique_sources);
     $("#ins-cards").textContent = String(sample.evidence_cards);
     $("#ins-sections").textContent = String(sample.section_count);
     $("#ins-tables").textContent = String(sample.table_rows);
+    $("#ins-cite-total").textContent = `/ ${sample.total_references}`;
+    const jumpInput = $("#ins-cite-jump");
+    if (jumpInput) jumpInput.max = String(sample.total_references);
 
-    // Quick citation buttons strip
+    $("#ws-tail-summary").textContent = t("dyn_tail_summary")(sample.total_references);
+    renderOutline(sample);
+
+    const bodyEl = $("#ws-doc-body");
+    const scroller = $("#ws-doc-scroll");
+    const reqId = ++state.wsLoadSeq;
+
+    let full = state.fullCache[sample.id];
+    if (!full) {
+      bodyEl.textContent = "";
+      const loading = document.createElement("div");
+      loading.className = "ws-loading";
+      loading.textContent = t("dyn_loading_report");
+      bodyEl.appendChild(loading);
+      try {
+        full = await fetch(sample.full_data_path).then((r) => r.json());
+        state.fullCache[sample.id] = full;
+      } catch (err) {
+        if (reqId === state.wsLoadSeq) {
+          bodyEl.textContent = "Failed to load full report.";
+        }
+        console.error(err);
+        return;
+      }
+    }
+
+    if (reqId !== state.wsLoadSeq) return;
+
+    renderMarkdownTo(bodyEl, full.body_md, full.references);
+    if (scroller) scroller.scrollTop = 0;
+    setActiveOutline(0);
+
+    // Quick citation chips
     const strip = $("#ins-cite-strip");
     strip.textContent = "";
-    const refKeys = Object.keys(sample.references || {});
-    refKeys.slice(0, 14).forEach((k) => {
+    const refKeys = Object.keys(full.references || {});
+    refKeys.slice(0, 12).forEach((k) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "cite-btn";
@@ -664,20 +742,34 @@
     });
 
     if (refKeys.length > 0) {
-      const pick = state.activeCiteIdx && sample.references[state.activeCiteIdx]
-        ? state.activeCiteIdx
-        : refKeys[0];
+      const pick =
+        state.activeCiteIdx && full.references[state.activeCiteIdx]
+          ? state.activeCiteIdx
+          : refKeys[0];
       selectCitation(pick);
     }
+  }
 
-    // Full report chapter outline
-    const ol = $("#ins-outline");
-    ol.textContent = "";
-    (sample.outline || []).forEach((heading) => {
-      const li = document.createElement("li");
-      li.textContent = heading;
-      ol.appendChild(li);
-    });
+  function setWorkspaceExpanded(expanded) {
+    state.wsExpanded = expanded;
+    const shell = $("#workspace");
+    const backdrop = $("#ws-backdrop");
+    const btn = $("#ws-expand-btn");
+    const lbl = $("#ws-expand-label");
+    shell.classList.toggle("is-expanded", expanded);
+    backdrop.classList.toggle("open", expanded);
+    btn.setAttribute("aria-expanded", String(expanded));
+    lbl.textContent = expanded ? t("ws_collapse") : t("ws_expand");
+    document.body.style.overflow = expanded ? "hidden" : "";
+  }
+
+  function setLightboxOpen(open) {
+    const lb = $("#arch-lightbox");
+    if (!lb) return;
+    lb.hidden = !open;
+    if (!state.wsExpanded) {
+      document.body.style.overflow = open ? "hidden" : "";
+    }
   }
 
   /* ---------- Dark Telemetry Cards (Pure SVG) ---------- */
@@ -705,7 +797,6 @@
     note.textContent = state.lang === "zh" ? off.note_zh : off.note_en;
     panel.appendChild(note);
 
-    // 5 RACE Dimension Bars (live scores if verified, structured slot if pending)
     const dims = [
       { key: "overall", label: t("dim_overall"), val: off.overall, accent: "#7c86ff" },
       { key: "comprehensiveness", label: t("dim_comp"), val: off.comprehensiveness, accent: "#6370f8" },
@@ -719,7 +810,11 @@
     const H = dims.length * rowH + 8;
     const labelW = 148;
     const barMax = 278;
-    const svg = createSvgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "DRB1 GPT-5.5 RACE dimensions" });
+    const svg = createSvgEl("svg", {
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "DRB1 GPT-5.5 RACE dimensions",
+    });
 
     dims.forEach((d, idx) => {
       const y = idx * rowH + 6;
@@ -733,7 +828,6 @@
       lbl.textContent = d.label;
       svg.appendChild(lbl);
 
-      // Background track
       svg.appendChild(
         createSvgEl("rect", {
           x: labelW,
@@ -768,7 +862,6 @@
         valTxt.textContent = pct.toFixed(2);
         svg.appendChild(valTxt);
       } else {
-        // Subtle dashed pending indicator
         svg.appendChild(
           createSvgEl("rect", {
             x: labelW + 2,
@@ -794,7 +887,6 @@
     });
     panel.appendChild(svg);
 
-    // Corpus delivery KPIs beneath
     const kpiRow = document.createElement("div");
     kpiRow.className = "dark-metric-row";
     const kpis = [
@@ -852,7 +944,6 @@
       lbl.textContent = `${shortName} (${d.count})`;
       svg.appendChild(lbl);
 
-      // Evidence cards bar (background cyan bar)
       const cardW = Math.max(4, (d.avg_cards / maxVal) * barArea);
       svg.appendChild(
         createSvgEl("rect", {
@@ -865,7 +956,6 @@
         })
       );
 
-      // Unique sources bar (foreground indigo bar)
       const srcW = Math.max(4, (d.avg_sources / maxVal) * barArea);
       svg.appendChild(
         createSvgEl("rect", {
@@ -979,6 +1069,7 @@
           $$(".mini-pill").forEach((b) => b.classList.toggle("active", b.dataset.sampleLang === "all"));
           state.activeSampleId = item.id;
           state.activeCiteIdx = null;
+          state.activeOutlineIdx = 0;
           renderWorkspace();
           $("#workspace").scrollIntoView({ behavior: "smooth", block: "start" });
         });
@@ -1028,8 +1119,68 @@
       if (!state.userPickedSample) {
         state.activeSampleId = state.lang === "zh" ? 21 : 71;
         state.activeCiteIdx = null;
+        state.activeOutlineIdx = 0;
       }
       renderAll();
+    });
+
+    // Fullscreen workspace toggle
+    $("#ws-expand-btn").addEventListener("click", () => {
+      setWorkspaceExpanded(!state.wsExpanded);
+    });
+    $("#ws-backdrop").addEventListener("click", () => {
+      setWorkspaceExpanded(false);
+    });
+
+    // Track active section while scrolling inside the document pane
+    const scroller = $("#ws-doc-scroll");
+    if (scroller) {
+      let ticking = false;
+      scroller.addEventListener("scroll", () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          const heads = $$("#ws-doc-body h2[data-sec-idx]");
+          if (!heads.length) return;
+          const threshold = scroller.scrollTop + 48;
+          let active = 0;
+          heads.forEach((h) => {
+            if (h.offsetTop - scroller.offsetTop <= threshold) {
+              active = Number(h.dataset.secIdx);
+            }
+          });
+          if (active !== state.activeOutlineIdx) setActiveOutline(active);
+        });
+      });
+    }
+
+    // Citation numeric jump input
+    const jumpInput = $("#ins-cite-jump");
+    if (jumpInput) {
+      jumpInput.addEventListener("input", () => {
+        const val = jumpInput.value.trim();
+        if (val) selectCitation(val);
+      });
+    }
+
+    // Architecture lightbox controls
+    $("#arch-zoom-btn").addEventListener("click", () => setLightboxOpen(true));
+    $("#arch-img-trigger").addEventListener("click", () => setLightboxOpen(true));
+    $("#arch-lightbox-close").addEventListener("click", () => setLightboxOpen(false));
+    $("#arch-lightbox").addEventListener("click", (e) => {
+      if (e.target === $("#arch-lightbox")) setLightboxOpen(false);
+    });
+
+    // Global Escape handler for lightbox and fullscreen workspace
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const lb = $("#arch-lightbox");
+      if (lb && !lb.hidden) {
+        setLightboxOpen(false);
+      } else if (state.wsExpanded) {
+        setWorkspaceExpanded(false);
+      }
     });
 
     // Curated workspace language filter
@@ -1045,6 +1196,7 @@
         if (visible.length && !visible.some((s) => s.id === state.activeSampleId)) {
           state.activeSampleId = visible[0].id;
           state.activeCiteIdx = null;
+          state.activeOutlineIdx = 0;
         }
         renderWorkspace();
       });

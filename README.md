@@ -4,7 +4,7 @@
 
 **Evidence-Grounded Deep Research Agent with Sequential Rolling-Manuscript Synthesis**
 
-*Shanghai Institute of AI for Education (SAIE), East China Normal University (ECNU)*  
+*Shanghai Institute of AI for Education (iAIE), East China Normal University (ECNU)*  
 *Part of the [「启创·InnoSpark」 Intelligent Education Ecosystem](https://innospark.cn/)*
 
 [![Project Page](https://img.shields.io/badge/Project_Page-InnoResearcher-525ef4?style=for-the-badge)](https://sawyercooper.github.io/InnoResearcher/)
@@ -18,7 +18,7 @@
 
 ## Overview
 
-**InnoResearcher (`DeepSeek-V4.1-Flash`)** is a proprietary, evidence-grounded Deep Research Agent developed at the **Shanghai Institute of AI for Education (SAIE), East China Normal University**. Designed to pair lightweight backbone efficiency with strict source traceability, InnoResearcher decomposes PhD-level research questions, harvests and structures hundreds of primary sources, and synthesizes publication-grade reports with verifiable inline citations.
+**InnoResearcher (`DeepSeek-V4.1-Flash`)** is a proprietary, evidence-grounded Deep Research Agent developed at the **Shanghai Institute of AI for Education (iAIE), East China Normal University**. Designed to pair lightweight backbone efficiency with strict source traceability, InnoResearcher decomposes PhD-level research questions, harvests and structures hundreds of primary sources, and synthesizes publication-grade reports with verifiable inline citations.
 
 This public repository hosts the **official DeepResearch Bench (DRB1) 100-task submission dataset** (`50` English + `50` Chinese across all `22` benchmark domains), all **100 standalone readable Markdown reports**, and the interactive **GitHub Pages project showcase**:
 
@@ -59,10 +59,11 @@ This public repository hosts the **official DeepResearch Bench (DRB1) 100-task s
 ```text
 InnoResearcher/
 ├── docs/                                        # GitHub Pages showcase site (bilingual EN/ZH)
-│   ├── index.html                               # Interactive workspace, architecture & 100-task explorer
+│   ├── index.html                               # Full-report interactive workspace, architecture & 100-task explorer
 │   ├── styles.css                               # Visual system aligned to 启创·InnoSpark
-│   ├── app.js                                   # Live citation inspector, SVG charts & i18n
-│   └── data/                                    # Verified metrics, 100-task catalog & 6 curated previews
+│   ├── app.js                                   # Lazy full-text reader, citation inspector, SVG charts & i18n
+│   ├── assets/                                  # Official iAIE logo & bilingual vector architecture SVGs
+│   └── data/                                    # Verified metrics, 100-task catalog & 6 full-text JSON payloads
 ├── data/
 │   └── InnoResearcher_DeepSeek-V4.1-Flash.jsonl # Official 100-task DRB1 submission file (17.5 MB)
 ├── reports/
@@ -111,7 +112,7 @@ InnoResearcher is developed within the research ecosystem of the **Shanghai Inst
 @misc{innoresearcher2026,
   title        = {InnoResearcher: Evidence-Grounded Deep Research Agent with Sequential Rolling-Manuscript Synthesis},
   author       = {{InnoResearcher Team}},
-  howpublished = {Shanghai Institute of AI for Education, East China Normal University},
+  howpublished = {Shanghai Institute of AI for Education (iAIE), East China Normal University},
   year         = {2026},
   url          = {https://sawyercooper.github.io/InnoResearcher/}
 }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InnoResearcher — Evidence-Grounded Deep Research Agent | SAIE, ECNU</title>
-  <meta name="description" content="InnoResearcher (DeepSeek-V4.1-Flash): Evidence-grounded, verifiable long-form deep research agent by Shanghai Institute of AI for Education (SAIE), East China Normal University. DeepResearch Bench (DRB1) 100-task showcase." />
+  <title>InnoResearcher — Evidence-Grounded Deep Research Agent | iAIE, ECNU</title>
+  <meta name="description" content="InnoResearcher (DeepSeek-V4.1-Flash): Evidence-grounded, verifiable long-form deep research agent by Shanghai Institute of AI for Education (iAIE), East China Normal University. DeepResearch Bench (DRB1) 100-task showcase." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23525EF4'/%3E%3Cstop offset='100%25' stop-color='%23818CF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='10' fill='url(%23g)'/%3E%3Ccircle cx='18' cy='18' r='8' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Cpath d='M18 6v4M18 26v4M6 18h4M26 18h4' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='18' r='2.6' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -21,13 +21,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="#overview" class="brand-lockup" aria-label="InnoResearcher Home">
-        <span class="saie-mark">
-          <span class="saie-crest">SAIE</span>
-          <span class="saie-text">
-            <strong data-i18n="brand_inst_primary">Shanghai Institute of AI for Education</strong>
-            <small data-i18n="brand_inst_sub">East China Normal University</small>
-          </span>
-        </span>
+        <img src="assets/iaie-logo.png" alt="iAIE — Shanghai Institute of AI for Education" class="iaie-logo-img" height="32" />
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="product-mark">
           <svg class="product-icon" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
@@ -64,7 +58,7 @@
   </header>
 
   <main>
-    <!-- Section 1: Hero & Interactive Research Workspace -->
+    <!-- Section 1: Hero & Interactive Full-Report Workspace -->
     <section id="overview" class="section hero-section">
       <div class="container">
         <div class="hero-copy">
@@ -93,7 +87,10 @@
           </div>
         </div>
 
-        <!-- Interactive Workspace Showcase Window (InnoSpark Hero Centerpiece Tribute) -->
+        <!-- Backdrop for Fullscreen Workspace Reading Mode -->
+        <div id="ws-backdrop" class="ws-backdrop" aria-hidden="true"></div>
+
+        <!-- Interactive Full-Report Workspace Centerpiece -->
         <div class="workspace-shell" id="workspace">
           <div class="workspace-topbar">
             <div class="window-dots" aria-hidden="true">
@@ -102,19 +99,27 @@
             <div class="workspace-titlebar">
               <span class="ws-brand-chip">InnoResearcher</span>
               <span class="ws-sep">/</span>
-              <span id="ws-active-crumb" class="ws-crumb">Loading curated report…</span>
+              <span id="ws-active-crumb" class="ws-crumb">Loading complete report…</span>
             </div>
-            <a id="ws-full-md-link" class="ws-open-full" href="https://github.com/SawyerCooper/InnoResearcher/tree/main/reports" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="ws_open_full">Full Markdown on GitHub</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+            <div class="ws-topbar-actions">
+              <button type="button" id="ws-expand-btn" class="ws-expand-btn" aria-expanded="false">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span id="ws-expand-label" data-i18n="ws_expand">Fullscreen</span>
+              </button>
+              <a id="ws-full-md-link" class="ws-open-full" href="https://github.com/SawyerCooper/InnoResearcher/tree/main/reports" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="ws_open_full">Raw .md on GitHub</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
 
           <div class="workspace-grid">
             <!-- Left Sidebar: Curated 6 Showcase Tasks -->
             <aside class="ws-sidebar" aria-label="Curated DRB1 Reports">
               <div class="ws-sidebar-head">
-                <span class="ws-sidebar-label" data-i18n="ws_sidebar_title">Curated Showcase (6)</span>
+                <span class="ws-sidebar-label" data-i18n="ws_sidebar_title">Curated Full Reports (6)</span>
                 <div class="ws-lang-filter" role="group" aria-label="Sample Language Filter">
                   <button type="button" class="mini-pill active" data-sample-lang="all" data-i18n="filter_all">All</button>
                   <button type="button" class="mini-pill" data-sample-lang="en">EN</button>
@@ -124,16 +129,17 @@
               <div id="ws-sample-list" class="ws-sample-list"></div>
               <div class="ws-sidebar-footer">
                 <div class="ws-status-dot"></div>
-                <span data-i18n="ws_sidebar_note">Click any [n] citation in the report to inspect its verified source.</span>
+                <span data-i18n="ws_sidebar_note">Scroll full reports, click any outline heading to jump, or click any [n] citation to verify its source.</span>
               </div>
             </aside>
 
-            <!-- Center Pane: Rendered Report Excerpt -->
-            <article class="ws-document">
+            <!-- Center Pane: Complete Rendered Report -->
+            <article class="ws-document" id="ws-doc-scroll">
               <div class="ws-doc-meta">
                 <span id="ws-doc-id" class="doc-chip chip-indigo">Task #71</span>
                 <span id="ws-doc-domain" class="doc-chip chip-soft">Education &amp; Jobs</span>
                 <span id="ws-doc-lang" class="doc-chip chip-outline">EN</span>
+                <span class="doc-chip chip-emerald" data-i18n="ws_complete_badge">Complete Full Text</span>
               </div>
               <h2 id="ws-doc-title" class="ws-doc-title">Loading report…</h2>
               <div class="ws-prompt-box">
@@ -142,15 +148,15 @@
               </div>
               <div id="ws-doc-body" class="ws-doc-body"></div>
               <div class="ws-doc-tail">
-                <p data-i18n="ws_excerpt_note">Interactive preview displays the executive summary and opening analysis with tables. Read the complete report and full bibliography on GitHub.</p>
+                <p id="ws-tail-summary" data-i18n="ws_complete_note">End of complete report. All numbered inline citations resolve against the registered bibliography in the right inspector.</p>
                 <a id="ws-tail-link" class="btn btn-primary btn-sm" href="https://github.com/SawyerCooper/InnoResearcher/tree/main/reports" target="_blank" rel="noopener noreferrer">
-                  <span data-i18n="ws_read_complete">Read Complete Report</span>
-                  <span aria-hidden="true">→</span>
+                  <span data-i18n="ws_open_github_file">Open Raw Markdown on GitHub</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </article>
 
-            <!-- Right Inspector Rail: Telemetry, Active Citation & Outline -->
+            <!-- Right Inspector Rail: Telemetry, Active Citation & Clickable Outline -->
             <aside class="ws-inspector" aria-label="Evidence & Citation Inspector">
               <div class="inspector-section">
                 <div class="inspector-heading" data-i18n="ws_inspector_metrics">Report Grounding Profile</div>
@@ -180,15 +186,19 @@
                   <span id="ins-cite-badge" class="cite-index-badge">[1]</span>
                 </div>
                 <div id="ins-cite-card" class="cite-card">
-                  <p class="cite-card-title" id="ins-cite-title">Select a citation pill [n] in the article</p>
+                  <p class="cite-card-title" id="ins-cite-title">Click any [n] citation pill in the report</p>
                   <p class="cite-card-host" id="ins-cite-host">—</p>
                   <a id="ins-cite-url" class="cite-card-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="ws_verify_source">Verify Original Source ↗</a>
                 </div>
-                <div class="cite-quick-strip" id="ins-cite-strip" aria-label="Sample Citations"></div>
+                <div class="cite-jump-row">
+                  <input id="ins-cite-jump" type="number" min="1" placeholder="Jump #…" data-i18n-placeholder="ws_cite_jump_ph" aria-label="Jump to citation number" />
+                  <span id="ins-cite-total" class="cite-total-hint">/ —</span>
+                </div>
+                <div class="cite-quick-strip" id="ins-cite-strip" aria-label="Quick Citations"></div>
               </div>
 
               <div class="inspector-section inspector-outline-wrap">
-                <div class="inspector-heading" data-i18n="ws_inspector_outline">Full Report Outline</div>
+                <div class="inspector-heading" data-i18n="ws_inspector_outline">Jump to Chapter</div>
                 <ol id="ins-outline" class="outline-list"></ol>
               </div>
             </aside>
@@ -217,118 +227,37 @@
       </div>
     </section>
 
-    <!-- Section 2: 5-Stage Pastel Layered Architecture (InnoSpark Screenshot 2 Tribute) -->
+    <!-- Section 2: Bespoke 3-Column Vector SVG Architecture Overview -->
     <section id="architecture" class="section arch-section">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title" data-i18n="arch_title">Five-Stage Synergy for Verifiable Deep Research</h2>
+          <h2 class="section-title" data-i18n="arch_title">End-to-End Evidence-Grounded Architecture</h2>
           <p class="section-subtitle" data-i18n="arch_subtitle">
-            InnoResearcher separates evidence discovery, structured allocation, rolling manuscript composition, and citation-preserving refinement so every claim remains auditable back to primary sources.
+            InnoResearcher decouples scout-first planning, multi-round evidence card harvesting with BM25 section routing, and sequential rolling-manuscript synthesis guarded by a citation-preserving diff-patch editor.
           </p>
         </div>
 
-        <div class="arch-board">
-          <!-- Tier 5 / Output: Refinement -->
-          <div class="arch-row">
-            <div class="arch-rail" data-i18n="arch_rail_refine">Verification &amp; Polish</div>
-            <div class="arch-band band-sky">
-              <div class="band-title" data-i18n="arch_s5_title">Stage 5 · Citation-Preserving Refinement Layer</div>
-              <div class="band-pills">
-                <div class="band-pill">
-                  <strong data-i18n="arch_s5_a">Targeted Diff-Patch Editor</strong>
-                  <span data-i18n="arch_s5_a_sub">Localized structural &amp; readability edits without full-doc rewrites</span>
-                </div>
-                <span class="band-connector" data-i18n="arch_s5_conn">Whitelist Guard</span>
-                <div class="band-pill">
-                  <strong data-i18n="arch_s5_b">Cross-Chapter Consistency Audit</strong>
-                  <span data-i18n="arch_s5_b_sub">Zero dropped unique citations &amp; strict numeric alignment</span>
-                </div>
-              </div>
-            </div>
+        <div class="arch-figure-card" id="arch-figure-card">
+          <div class="arch-figure-toolbar">
+            <span class="arch-figure-tag" data-i18n="arch_fig_tag">System Overview · Stages 1–5</span>
+            <button type="button" id="arch-zoom-btn" class="arch-zoom-btn">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="7" cy="7" r="4.5" />
+                <path d="m10.5 10.5 3 3M7 5v4M5 7h4" stroke-linecap="round" />
+              </svg>
+              <span data-i18n="arch_zoom">Click to Zoom</span>
+            </button>
           </div>
-
-          <!-- Tier 4: Sequential Rolling Manuscript -->
-          <div class="arch-row">
-            <div class="arch-rail" data-i18n="arch_rail_synth">Synthesis Engine</div>
-            <div class="arch-band band-lavender">
-              <div class="band-title" data-i18n="arch_s4_title">Stage 4 · Sequential Rolling-Manuscript Layer</div>
-              <div class="band-pills">
-                <div class="band-pill">
-                  <strong data-i18n="arch_s4_a">Context-Aware Sequential Writer</strong>
-                  <span data-i18n="arch_s4_a_sub">Maintains prior manuscript awareness across chapters</span>
-                </div>
-                <span class="band-connector" data-i18n="arch_s4_conn">Rolling Context</span>
-                <div class="band-pill">
-                  <strong data-i18n="arch_s4_b">Structured Analytical Synthesis</strong>
-                  <span data-i18n="arch_s4_b_sub">High-density comparison tables &amp; multi-source aggregation</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tier 3: Allocation & Blueprint -->
-          <div class="arch-row">
-            <div class="arch-rail" data-i18n="arch_rail_plan">Evidence Routing</div>
-            <div class="arch-band band-amber">
-              <div class="band-title" data-i18n="arch_s3_title">Stage 3 · Evidence Allocation &amp; Blueprinting Layer</div>
-              <div class="band-pills">
-                <div class="band-pill">
-                  <strong data-i18n="arch_s3_a">Hierarchical Report Blueprint</strong>
-                  <span data-i18n="arch_s3_a_sub">Task-adaptive section architecture &amp; coverage plan</span>
-                </div>
-                <span class="band-connector" data-i18n="arch_s3_conn">Relevance Ranking</span>
-                <div class="band-pill">
-                  <strong data-i18n="arch_s3_b">Section Evidence Routing</strong>
-                  <span data-i18n="arch_s3_b_sub">Ranked primary &amp; supporting cards mapped to each chapter</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tier 2: Hunting & Extraction -->
-          <div class="arch-row">
-            <div class="arch-rail" data-i18n="arch_rail_hunt">Acquisition Layer</div>
-            <div class="arch-band band-mint">
-              <div class="band-title" data-i18n="arch_s2_title">Stage 2 · Multi-Round Evidence Hunting &amp; Extraction</div>
-              <div class="band-pills">
-                <div class="band-pill">
-                  <strong data-i18n="arch_s2_a">Broad Retrieval &amp; Saturation Gate</strong>
-                  <span data-i18n="arch_s2_a_sub">Iterative web/PDF exploration with gap-driven follow-ups</span>
-                </div>
-                <span class="band-connector" data-i18n="arch_s2_conn">Source Registry</span>
-                <div class="band-pill">
-                  <strong data-i18n="arch_s2_b">Structured Evidence Cards</strong>
-                  <span data-i18n="arch_s2_b_sub">Quantitative findings &amp; verifiable claims bound to source IDs</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tier 1: Adaptive Planning -->
-          <div class="arch-row">
-            <div class="arch-rail" data-i18n="arch_rail_found">Research Framing</div>
-            <div class="arch-band band-indigo">
-              <div class="band-title" data-i18n="arch_s1_title">Stage 1 · Adaptive Planning &amp; Initial Scout</div>
-              <div class="band-pills">
-                <div class="band-pill">
-                  <strong data-i18n="arch_s1_a">Domain-Aware Query Decomposition</strong>
-                  <span data-i18n="arch_s1_a_sub">Identifies core analytical dimensions &amp; scope boundaries</span>
-                </div>
-                <span class="band-connector" data-i18n="arch_s1_conn">Scout Feedback</span>
-                <div class="band-pill">
-                  <strong data-i18n="arch_s1_b">Fail-Open Retrieval &amp; Traceable Logging</strong>
-                  <span data-i18n="arch_s1_b_sub">Resilient web/PDF ingestion with lossless trajectory records</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <button type="button" id="arch-img-trigger" class="arch-img-trigger" aria-label="Expand architecture diagram">
+            <img id="arch-diagram-img" src="assets/architecture-en.svg" alt="InnoResearcher 3-Stage Architecture Diagram" class="arch-diagram-img" />
+          </button>
         </div>
 
         <p class="arch-caption" data-i18n="arch_caption">
-          Adaptive Framing · Multi-Round Acquisition · Evidence Routing · Rolling Synthesis · Citation-Preserving Refinement
+          Adaptive Framing · Multi-Round Acquisition · BM25 Evidence Routing · Sequential Rolling Synthesis · Citation-Preserving Diff-Patch
         </p>
 
-        <!-- 3 Summary Cards Underneath (InnoSpark Screenshot 2 Bottom Cards) -->
+        <!-- 3 Summary Cards Underneath -->
         <div class="summary-cards-grid">
           <div class="summary-card">
             <span class="tag-pill" data-i18n="sum1_tag">Evidence Grounding</span>
@@ -355,7 +284,7 @@
       </div>
     </section>
 
-    <!-- Section 3: Core Capabilities + Dark Data Showcase (InnoSpark Screenshot 3 Tribute) -->
+    <!-- Section 3: Core Capabilities + Dark Data Showcase -->
     <section id="capabilities" class="section caps-section">
       <div class="container">
         <div class="caps-grid">
@@ -366,7 +295,7 @@
               <span class="caps-heading-sub" data-i18n="caps_title_sub">Engineered for Verifiable Research Depth</span>
             </h2>
             <p class="caps-intro" data-i18n="caps_intro">
-              Developed at the Shanghai Institute of AI for Education (ECNU), InnoResearcher pairs a lightweight DeepSeek-V4.1-Flash backbone with disciplined evidence routing, sequential synthesis, and hard citation contracts—achieving 100/100 clean completion on DeepResearch Bench (DRB1).
+              Developed at the Shanghai Institute of AI for Education (iAIE, ECNU), InnoResearcher pairs a lightweight DeepSeek-V4.1-Flash backbone with disciplined evidence routing, sequential synthesis, and hard citation contracts—achieving 100/100 clean completion on DeepResearch Bench (DRB1).
             </p>
 
             <div class="pillar-stack">
@@ -526,7 +455,7 @@
             <span class="tag-pill" data-i18n="eco_tag">「启创·InnoSpark」 Intelligent Education Ecosystem</span>
             <h2 class="eco-title" data-i18n="eco_title">Connecting Foundation Models, Verifiable Knowledge &amp; Research Agents</h2>
             <p class="eco-desc" data-i18n="eco_desc">
-              InnoResearcher is developed within the research ecosystem of the Shanghai Institute of AI for Education (ECNU), complementing the 「启创·InnoSpark」 suite of educational foundation models, knowledge engines, and agent platforms.
+              InnoResearcher is developed within the research ecosystem of the Shanghai Institute of AI for Education (iAIE, ECNU), complementing the 「启创·InnoSpark」 suite of educational foundation models, knowledge engines, and agent platforms.
             </p>
           </div>
 
@@ -565,7 +494,7 @@
               </div>
               <div>
                 <dt data-i18n="meta_k2">Institution</dt>
-                <dd data-i18n="meta_v2">Shanghai Institute of AI for Education, East China Normal University</dd>
+                <dd data-i18n="meta_v2">Shanghai Institute of AI for Education (iAIE), East China Normal University</dd>
               </div>
               <div>
                 <dt data-i18n="meta_k3">License / Code Status</dt>
@@ -587,7 +516,7 @@
   title  = {InnoResearcher: Evidence-Grounded Deep Research Agent
             with Sequential Rolling-Manuscript Synthesis},
   author = {{InnoResearcher Team}},
-  howpublished = {Shanghai Institute of AI for Education,
+  howpublished = {Shanghai Institute of AI for Education (iAIE),
                   East China Normal University},
   year   = {2026},
   url    = {https://sawyercooper.github.io/InnoResearcher/}
@@ -602,7 +531,7 @@
     <div class="container footer-inner">
       <div class="footer-left">
         <strong>InnoResearcher Team</strong>
-        <span data-i18n="footer_org">Shanghai Institute of AI for Education, East China Normal University (ECNU)</span>
+        <span data-i18n="footer_org">Shanghai Institute of AI for Education (iAIE), East China Normal University (ECNU)</span>
       </div>
       <div class="footer-links">
         <a href="https://github.com/SawyerCooper/InnoResearcher" target="_blank" rel="noopener noreferrer" data-i18n="footer_repo">GitHub Repository</a>
@@ -612,6 +541,19 @@
       </div>
     </div>
   </footer>
+
+  <!-- Architecture Diagram Zoom Lightbox -->
+  <div id="arch-lightbox" class="arch-lightbox" hidden role="dialog" aria-modal="true" aria-label="Architecture diagram zoom view">
+    <div class="arch-lightbox-panel">
+      <div class="arch-lightbox-bar">
+        <span data-i18n="arch_fig_tag">System Overview · Stages 1–5</span>
+        <button type="button" id="arch-lightbox-close" class="arch-lightbox-close" aria-label="Close zoom view">✕</button>
+      </div>
+      <div class="arch-lightbox-body">
+        <img id="arch-lightbox-img" src="assets/architecture-en.svg" alt="InnoResearcher Architecture Enlarged" />
+      </div>
+    </div>
+  </div>
 
   <!-- Bottom-right Floating Circular Language Switcher (exact InnoSpark FAB placement) -->
   <button type="button" id="lang-fab" class="lang-fab" aria-label="Switch language" title="Switch language / 切换语言">中文</button>

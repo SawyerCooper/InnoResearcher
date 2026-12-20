@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 484" width="1200" height="484" role="img" aria-label="InnoResearcher Architecture (EN)">
+<defs>
+  <style>text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', sans-serif; }</style>
+  <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="120%">
+    <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#27316B" flood-opacity="0.07"/>
+  </filter>
+  <filter id="panelShadow" x="-4%" y="-4%" width="108%" height="110%">
+    <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#354296" flood-opacity="0.06"/>
+  </filter>
+  <linearGradient id="bgWash" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#FBFCFF"/>
+    <stop offset="50%" stop-color="#F7F8FE"/>
+    <stop offset="100%" stop-color="#F5FBF9"/>
+  </linearGradient>
+  <linearGradient id="p1Head" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#E7E6FF"/>
+    <stop offset="100%" stop-color="#F0ECFF"/>
+  </linearGradient>
+  <linearGradient id="p2Head" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#DDEEFF"/>
+    <stop offset="100%" stop-color="#E8F4FF"/>
+  </linearGradient>
+  <linearGradient id="p3Head" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#D7F5E7"/>
+    <stop offset="100%" stop-color="#E6FAF0"/>
+  </linearGradient>
+  <linearGradient id="indBtn" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#4F5BF5"/>
+    <stop offset="100%" stop-color="#7680FF"/>
+  </linearGradient>
+  <linearGradient id="skyBtn" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#2563EB"/>
+    <stop offset="100%" stop-color="#38BDF8"/>
+  </linearGradient>
+  <linearGradient id="mintBtn" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0D946E"/>
+    <stop offset="100%" stop-color="#34D399"/>
+  </linearGradient>
+  <marker id="arrInd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#525EF4"/>
+  </marker>
+  <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arrMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0D946E"/>
+  </marker>
+  <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7D86A8"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1200" height="484" rx="20" fill="url(#bgWash)"/>
+<g filter="url(#panelShadow)">
+  <rect x="18" y="16" width="364" height="388" rx="18" fill="#F8F7FF" stroke="#D5D2FF" stroke-width="1.4"/>
+  <path d="M18 34 A18 18 0 0 1 36 16 H364 A18 18 0 0 1 382 34 V78 H18 Z" fill="url(#p1Head)"/>
+  <line x1="18" y1="78" x2="382" y2="78" stroke="#DDD9FF" stroke-width="1"/>
+</g>
+<rect x="34" y="31" width="32" height="32" rx="10" fill="url(#indBtn)"/>
+<text x="50" y="52" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">01</text>
+<text x="76" y="46" font-size="15.5" font-weight="800" fill="#1E2252" text-anchor="start">Adaptive Planning &amp; Scout</text>
+<text x="76" y="64" font-size="11.2" font-weight="500" fill="#59608A" text-anchor="start">Stage 1 · Scout-first framing, zero entity lock</text>
+<g filter="url(#cardShadow)">
+  <rect x="36" y="92" width="328" height="50" rx="12" fill="#FFFFFF" stroke="#DFE2FA" stroke-width="1.1"/>
+</g>
+<rect x="48" y="103" width="28" height="28" rx="8" fill="#EEF0FF"/>
+<circle cx="62" cy="117" r="7" fill="none" stroke="#525EF4" stroke-width="1.8"/>
+<path d="M62 112.5 v9 M57.5 117 h9" stroke="#525EF4" stroke-width="1.6" stroke-linecap="round"/>
+<text x="86" y="111" font-size="9.5" font-weight="800" fill="#525EF4" text-anchor="start" letter-spacing="0.06em">USER RESEARCH QUERY</text>
+<text x="86" y="130" font-size="12.5" font-weight="700" fill="#1A1E36" text-anchor="start">Complex PhD-level query (EN / ZH)</text>
+<path d="M135 142 V155 H114 V166" fill="none" stroke="#7D86A8" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+<path d="M265 142 V155 H286 V166" fill="none" stroke="#7D86A8" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+<g filter="url(#cardShadow)">
+  <rect x="36" y="168" width="156" height="104" rx="12" fill="#FFFFFF" stroke="#DFE2FA" stroke-width="1.1"/>
+</g>
+<circle cx="62" cy="193" r="13" fill="#EEF0FF"/>
+<circle cx="61" cy="192" r="5.5" fill="none" stroke="#525EF4" stroke-width="1.8"/>
+<line x1="65.2" y1="196.2" x2="69" y2="200" stroke="#525EF4" stroke-width="2" stroke-linecap="round"/>
+<text x="82" y="191" font-size="12.2" font-weight="700" fill="#1A1E36" text-anchor="start">Initial Web Scout</text>
+<text x="82" y="206" font-size="9.8" font-weight="500" fill="#6E7699" text-anchor="start">Live source recon</text>
+<rect x="48" y="220" width="132" height="11" rx="4" fill="#F2F4FF"/>
+<circle cx="55" cy="225.5" r="2.5" fill="#525EF4"/>
+<rect x="62" y="223.5" width="76" height="4" rx="2" fill="#9AA4F8"/>
+<rect x="48" y="236" width="132" height="11" rx="4" fill="#F2F4FF"/>
+<circle cx="55" cy="241.5" r="2.5" fill="#7882FF"/>
+<rect x="62" y="239.5" width="96" height="4" rx="2" fill="#B5BCFA"/>
+<rect x="48" y="252" width="132" height="11" rx="4" fill="#F2F4FF"/>
+<circle cx="55" cy="257.5" r="2.5" fill="#9FA7FF"/>
+<rect x="62" y="255.5" width="64" height="4" rx="2" fill="#C7CDFC"/>
+<g filter="url(#cardShadow)">
+  <rect x="208" y="168" width="156" height="104" rx="12" fill="#FFFFFF" stroke="#DFE2FA" stroke-width="1.1"/>
+</g>
+<circle cx="232" cy="191" r="12" fill="#F1ECFF"/>
+<path d="M227 191 l3.2 3.2 6.3-6.4" fill="none" stroke="#6D5CE7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="250" y="195" font-size="12.2" font-weight="700" fill="#1A1E36" text-anchor="start">Scope &amp; Rubric</text>
+<rect x="220" y="210" width="132" height="16" rx="8" fill="#F4F2FF" stroke="#DED8FF" stroke-width="0.9"/>
+<text x="286" y="221.5" font-size="10.4" font-weight="700" fill="#4C3FD6" text-anchor="middle">Dimensions</text>
+<rect x="220" y="230" width="132" height="16" rx="8" fill="#F4F2FF" stroke="#DED8FF" stroke-width="0.9"/>
+<text x="286" y="241.5" font-size="10.4" font-weight="700" fill="#4C3FD6" text-anchor="middle">Scope Guard</text>
+<rect x="220" y="250" width="132" height="16" rx="8" fill="#F4F2FF" stroke="#DED8FF" stroke-width="0.9"/>
+<text x="286" y="261.5" font-size="10.4" font-weight="700" fill="#4C3FD6" text-anchor="middle">Depth Budget</text>
+<line x1="192" y1="220" x2="206" y2="220" stroke="#525EF4" stroke-width="1.5" marker-end="url(#arrInd)"/>
+<path d="M114 272 V284 H200 V294" fill="none" stroke="#525EF4" stroke-width="1.5" marker-end="url(#arrInd)"/>
+<path d="M286 272 V284 H200" fill="none" stroke="#525EF4" stroke-width="1.5"/>
+<g filter="url(#cardShadow)">
+  <rect x="36" y="296" width="328" height="92" rx="13" fill="#FFFFFF" stroke="#A6AEFF" stroke-width="1.5"/>
+</g>
+<rect x="36" y="296" width="6" height="92" rx="3" fill="url(#indBtn)"/>
+<text x="54" y="319" font-size="13" font-weight="800" fill="#1E2252" text-anchor="start">Adaptive Research Plan</text>
+<rect x="54" y="330" width="94" height="24" rx="8" fill="#EEF0FF"/>
+<text x="101" y="345.5" font-size="10.5" font-weight="700" fill="#3E4AE0" text-anchor="middle">Analytical Axes</text>
+<rect x="155" y="330" width="94" height="24" rx="8" fill="#EEF0FF"/>
+<text x="202" y="345.5" font-size="10.5" font-weight="700" fill="#3E4AE0" text-anchor="middle">Initial Queries</text>
+<rect x="256" y="330" width="96" height="24" rx="8" fill="#EEF0FF"/>
+<text x="304" y="345.5" font-size="10.5" font-weight="700" fill="#3E4AE0" text-anchor="middle">Section Strategy</text>
+<text x="54" y="375" font-size="10.3" font-weight="600" fill="#5E668F" text-anchor="start">Evolves from evidence · No rigid pre-search entity lock</text>
+<path d="M385 210 H413" fill="none" stroke="#525EF4" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrInd)"/>
+<g filter="url(#panelShadow)">
+  <rect x="418" y="16" width="364" height="388" rx="18" fill="#F4F9FF" stroke="#C6DFFD" stroke-width="1.4"/>
+  <path d="M418 34 A18 18 0 0 1 436 16 H764 A18 18 0 0 1 782 34 V78 H418 Z" fill="url(#p2Head)"/>
+  <line x1="418" y1="78" x2="782" y2="78" stroke="#CFE5FF" stroke-width="1"/>
+</g>
+<rect x="434" y="31" width="32" height="32" rx="10" fill="url(#skyBtn)"/>
+<text x="450" y="52" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">02</text>
+<text x="476" y="46" font-size="15.5" font-weight="800" fill="#152F5E" text-anchor="start">Evidence Hunting &amp; Routing</text>
+<text x="476" y="64" font-size="11.2" font-weight="500" fill="#4F6A91" text-anchor="start">Stages 2–3 · Saturation loop &amp; BM25 card routing</text>
+<g filter="url(#cardShadow)">
+  <rect x="436" y="92" width="164" height="142" rx="12" fill="#FFFFFF" stroke="#D1E4FC" stroke-width="1.1"/>
+</g>
+<text x="450" y="113" font-size="12.4" font-weight="800" fill="#152F5E" text-anchor="start">Multi-Round Hunter</text>
+<text x="450" y="128" font-size="9.8" font-weight="500" fill="#60779B" text-anchor="start">Web + PDF (fail-open)</text>
+<circle cx="518" cy="166" r="22" fill="#EAF3FF" stroke="#60A5FA" stroke-width="1.4"/>
+<ellipse cx="518" cy="166" rx="10" ry="22" fill="none" stroke="#60A5FA" stroke-width="1.1"/>
+<line x1="496" y1="166" x2="540" y2="166" stroke="#60A5FA" stroke-width="1.1"/>
+<line x1="500" y1="156" x2="536" y2="156" stroke="#93C5FD" stroke-width="0.9"/>
+<line x1="500" y1="176" x2="536" y2="176" stroke="#93C5FD" stroke-width="0.9"/>
+<rect x="451" y="146" width="26" height="18" rx="4" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.1"/>
+<line x1="456" y1="152" x2="472" y2="152" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="456" y1="158" x2="468" y2="158" stroke="#93C5FD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="559" y="144" width="28" height="18" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="573" y="156.5" font-size="8.5" font-weight="800" fill="#1D4ED8" text-anchor="middle">PDF</text>
+<rect x="451" y="176" width="26" height="16" rx="4" fill="#EFF6FF" stroke="#38BDF8" stroke-width="1.1"/>
+<text x="464" y="187.5" font-size="8" font-weight="800" fill="#0284C7" text-anchor="middle">WEB</text>
+<rect x="559" y="175" width="28" height="18" rx="4" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.1"/>
+<line x1="564" y1="181" x2="582" y2="181" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="564" y1="187" x2="577" y2="187" stroke="#93C5FD" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="448" y="203" width="140" height="22" rx="11" fill="#E6F1FF" stroke="#A6CEFF" stroke-width="1"/>
+<path d="M460 214 a4.5 4.5 0 1 1 1.5 3.4" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/>
+<text x="524" y="217.5" font-size="10" font-weight="700" fill="#1D4ED8" text-anchor="middle">gap → next round</text>
+<line x1="600" y1="163" x2="614" y2="163" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrSky)"/>
+<g filter="url(#cardShadow)">
+  <rect x="616" y="92" width="148" height="142" rx="12" fill="#FFFFFF" stroke="#D1E4FC" stroke-width="1.1"/>
+</g>
+<text x="629" y="113" font-size="12.4" font-weight="800" fill="#152F5E" text-anchor="start">Evidence Cards</text>
+<text x="629" y="128" font-size="9.8" font-weight="500" fill="#60779B" text-anchor="start">360.9 mean cards / task</text>
+<rect x="628" y="139" width="124" height="38" rx="8" fill="#F5F9FF" stroke="#B7D6FF" stroke-width="1"/>
+<rect x="635" y="145" width="44" height="12" rx="4" fill="#2563EB"/>
+<text x="657" y="154" font-size="8" font-weight="700" fill="#FFFFFF" text-anchor="middle">S:8a4f1c</text>
+<text x="635" y="170" font-size="9.3" font-weight="600" fill="#1E3A6E" text-anchor="start">Claim + exact metric</text>
+<rect x="628" y="185" width="124" height="38" rx="8" fill="#F5F9FF" stroke="#B7D6FF" stroke-width="1"/>
+<rect x="635" y="191" width="44" height="12" rx="4" fill="#38BDF8"/>
+<text x="657" y="200" font-size="8" font-weight="700" fill="#0B3254" text-anchor="middle">S:3e9b02</text>
+<text x="635" y="216" font-size="9.3" font-weight="600" fill="#1E3A6E" text-anchor="start">Provenance &amp; date</text>
+<path d="M690 234 V246 H600 V256" fill="none" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrSky)"/>
+<path d="M518 234 V246 H600" fill="none" stroke="#93C5FD" stroke-width="1.4" stroke-dasharray="4 3"/>
+<g filter="url(#cardShadow)">
+  <rect x="436" y="258" width="328" height="130" rx="13" fill="#FFFFFF" stroke="#9BC8FF" stroke-width="1.5"/>
+</g>
+<rect x="436" y="258" width="6" height="130" rx="3" fill="url(#skyBtn)"/>
+<text x="454" y="280" font-size="12.6" font-weight="800" fill="#152F5E" text-anchor="start">BM25 Section Router → Chapter Blueprint</text>
+<text x="455" y="307" font-size="11" font-weight="800" fill="#1D4ED8" text-anchor="start">§1</text>
+<rect x="478" y="294" width="21" height="16" rx="4" fill="#2563EB" stroke="#1D4ED8" stroke-width="0.9"/>
+<rect x="505" y="294" width="21" height="16" rx="4" fill="#2563EB" stroke="#1D4ED8" stroke-width="0.9"/>
+<rect x="532" y="294" width="21" height="16" rx="4" fill="#2563EB" stroke="#1D4ED8" stroke-width="0.9"/>
+<rect x="559" y="294" width="21" height="16" rx="4" fill="#BAE6FD" stroke="#38BDF8" stroke-width="0.9"/>
+<rect x="586" y="294" width="21" height="16" rx="4" fill="#BAE6FD" stroke="#38BDF8" stroke-width="0.9"/>
+<rect x="613" y="294" width="21" height="16" rx="4" fill="#F1F5FB" stroke="#DCE6F4" stroke-width="0.9"/>
+<text x="455" y="331" font-size="11" font-weight="800" fill="#1D4ED8" text-anchor="start">§2</text>
+<rect x="478" y="318" width="21" height="16" rx="4" fill="#BAE6FD" stroke="#38BDF8" stroke-width="0.9"/>
+<rect x="505" y="318" width="21" height="16" rx="4" fill="#2563EB" stroke="#1D4ED8" stroke-width="0.9"/>
+<rect x="532" y="318" width="21" height="16" rx="4" fill="#2563EB" stroke="#1D4ED8" stroke-width="0.9"/>
+<rect x="559" y="318" width="21" height="16" rx="4" fill="#2563EB" stroke="#1D4ED8" stroke-width="0.9"/>
+<rect x="586" y="318" width="21" height="16" rx="4" fill="#BAE6FD" stroke="#38BDF8" stroke-width="0.9"/>
+<rect x="613" y="318" width="21" height="16" rx="4" fill="#BAE6FD" stroke="#38BDF8" stroke-width="0.9"/>
+<text x="455" y="355" font-size="11" font-weight="800" fill="#1D4ED8" text-anchor="start">§3</text>
+<rect x="478" y="342" width="21" height="16" rx="4" fill="#F1F5FB" stroke="#DCE6F4" stroke-width="0.9"/>
+<rect x="505" y="342" width="21" height="16" rx="4" fill="#BAE6FD" stroke="#38BDF8" stroke-width="0.9"/>
+<rect x="532" y="342" width="21" height="16" rx="4" fill="#2563EB" stroke="#1D4ED8" stroke-width="0.9"/>
+<rect x="559" y="342" width="21" height="16" rx="4" fill="#2563EB" stroke="#1D4ED8" stroke-width="0.9"/>
+<rect x="586" y="342" width="21" height="16" rx="4" fill="#2563EB" stroke="#1D4ED8" stroke-width="0.9"/>
+<rect x="613" y="342" width="21" height="16" rx="4" fill="#BAE6FD" stroke="#38BDF8" stroke-width="0.9"/>
+<rect x="650" y="294" width="100" height="68" rx="9" fill="#F4F8FF" stroke="#D4E6FF" stroke-width="1"/>
+<rect x="660" y="305" width="10" height="10" rx="3" fill="#2563EB"/>
+<text x="676" y="313.5" font-size="10.2" font-weight="700" fill="#152F5E" text-anchor="start">Primary</text>
+<rect x="660" y="324" width="10" height="10" rx="3" fill="#BAE6FD" stroke="#38BDF8" stroke-width="0.9"/>
+<text x="676" y="332.5" font-size="10.2" font-weight="700" fill="#152F5E" text-anchor="start">Supporting</text>
+<line x1="658" y1="343" x2="742" y2="343" stroke="#D9E7FB" stroke-width="1"/>
+<text x="700" y="355.5" font-size="9.4" font-weight="800" fill="#2563EB" text-anchor="middle">BM25 Top-K</text>
+<text x="454" y="379" font-size="10.4" font-weight="700" fill="#4A6690" text-anchor="start">183.1 mean unique sources</text>
+<path d="M785 210 H813" fill="none" stroke="#0D946E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrMint)"/>
+<g filter="url(#panelShadow)">
+  <rect x="818" y="16" width="364" height="388" rx="18" fill="#F2FBF7" stroke="#BEEBD7" stroke-width="1.4"/>
+  <path d="M818 34 A18 18 0 0 1 836 16 H1164 A18 18 0 0 1 1182 34 V78 H818 Z" fill="url(#p3Head)"/>
+  <line x1="818" y1="78" x2="1182" y2="78" stroke="#C8F0DF" stroke-width="1"/>
+</g>
+<rect x="834" y="31" width="32" height="32" rx="10" fill="url(#mintBtn)"/>
+<text x="850" y="52" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">03</text>
+<text x="876" y="46" font-size="15.5" font-weight="800" fill="#0E4234" text-anchor="start">Rolling Synthesis &amp; Polish</text>
+<text x="876" y="64" font-size="11.2" font-weight="500" fill="#3E7363" text-anchor="start">Stages 4–5 · Sequential context &amp; whitelist patch</text>
+<g filter="url(#cardShadow)">
+  <rect x="836" y="92" width="328" height="154" rx="13" fill="#FFFFFF" stroke="#BFEAD8" stroke-width="1.2"/>
+</g>
+<text x="850" y="113" font-size="12.6" font-weight="800" fill="#0E4234" text-anchor="start">Sequential Rolling-Manuscript Writer</text>
+<text x="1000" y="130" font-size="9.8" font-weight="700" fill="#0D946E" text-anchor="middle">Rolling Manuscript Context (anti-repetition)</text>
+<path d="M895 147 Q947 132 996 146" fill="none" stroke="#0D946E" stroke-width="1.6" marker-end="url(#arrMint)"/>
+<path d="M1004 147 Q1055 132 1104 146" fill="none" stroke="#0D946E" stroke-width="1.6" marker-end="url(#arrMint)"/>
+<rect x="850" y="150" width="88" height="66" rx="9" fill="#F4FCF8" stroke="#A7E3C9" stroke-width="1.1"/>
+<rect x="858" y="157" width="26" height="15" rx="5" fill="#0D946E"/>
+<text x="871" y="168" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">§1</text>
+<rect x="858" y="178" width="68" height="4" rx="2" fill="#8CD7B9"/>
+<rect x="858" y="186" width="54" height="4" rx="2" fill="#B6E8D4"/>
+<rect x="858" y="196" width="24" height="12" rx="4" fill="#EEF0FF" stroke="#B6BDFE" stroke-width="0.8"/>
+<text x="870" y="205" font-size="8.5" font-weight="800" fill="#4F5BF5" text-anchor="middle">[1]</text>
+<rect x="956" y="150" width="88" height="66" rx="9" fill="#F4FCF8" stroke="#68CCA5" stroke-width="1.3"/>
+<rect x="964" y="157" width="26" height="15" rx="5" fill="#0D946E"/>
+<text x="977" y="168" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">§2</text>
+<text x="1038" y="168" font-size="8.5" font-weight="700" fill="#0D946E" text-anchor="end">sees §1</text>
+<rect x="964" y="177" width="72" height="15" rx="3" fill="#E3F7EE" stroke="#9EE0C4" stroke-width="0.8"/>
+<line x1="988" y1="177" x2="988" y2="192" stroke="#9EE0C4" stroke-width="0.8"/>
+<line x1="1012" y1="177" x2="1012" y2="192" stroke="#9EE0C4" stroke-width="0.8"/>
+<line x1="964" y1="184" x2="1036" y2="184" stroke="#9EE0C4" stroke-width="0.8"/>
+<rect x="964" y="196" width="38" height="12" rx="4" fill="#EEF0FF" stroke="#B6BDFE" stroke-width="0.8"/>
+<text x="983" y="205" font-size="8.3" font-weight="800" fill="#4F5BF5" text-anchor="middle">[2][4]</text>
+<rect x="1062" y="150" width="88" height="66" rx="9" fill="#ECFBF3" stroke="#0D946E" stroke-width="1.4"/>
+<rect x="1070" y="157" width="26" height="15" rx="5" fill="#0D946E"/>
+<text x="1083" y="168" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">§3</text>
+<text x="1144" y="168" font-size="8.5" font-weight="700" fill="#0D946E" text-anchor="end">sees §1–2</text>
+<rect x="1070" y="178" width="70" height="4" rx="2" fill="#5BC59D"/>
+<rect x="1070" y="186" width="58" height="4" rx="2" fill="#8CD7B9"/>
+<rect x="1070" y="196" width="42" height="12" rx="4" fill="#EEF0FF" stroke="#B6BDFE" stroke-width="0.8"/>
+<text x="1091" y="205" font-size="8.3" font-weight="800" fill="#4F5BF5" text-anchor="middle">[5][9]</text>
+<line x1="938" y1="183" x2="953" y2="183" stroke="#0D946E" stroke-width="1.5" marker-end="url(#arrMint)"/>
+<line x1="1044" y1="183" x2="1059" y2="183" stroke="#0D946E" stroke-width="1.5" marker-end="url(#arrMint)"/>
+<text x="1000" y="235" font-size="10.2" font-weight="600" fill="#3E7363" text-anchor="middle">Multi-source aggregation · Quantitative comparison tables</text>
+<line x1="924" y1="246" x2="924" y2="262" stroke="#0D946E" stroke-width="1.6" marker-end="url(#arrMint)"/>
+<g filter="url(#cardShadow)">
+  <rect x="836" y="264" width="180" height="124" rx="13" fill="#FFFFFF" stroke="#8BD9BA" stroke-width="1.4"/>
+</g>
+<rect x="848" y="276" width="28" height="28" rx="8" fill="#E3F7EE"/>
+<path d="M862 282 l8 3 v5.2 c0 4.5-3.2 7.5-8 8.6 c-4.8-1.1-8-4.1-8-8.6 V285 Z" fill="none" stroke="#0D946E" stroke-width="1.7"/>
+<path d="M858.8 290.5 l2.2 2.2 4.4-4.5" fill="none" stroke="#0D946E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="884" y="294" font-size="12.2" font-weight="800" fill="#0E4234" text-anchor="start">Diff-Patch Editor</text>
+<rect x="848" y="312" width="156" height="20" rx="7" fill="#F0FBF6" stroke="#C5EEDB" stroke-width="0.9"/>
+<text x="926" y="325.5" font-size="10.2" font-weight="700" fill="#0D7A5B" text-anchor="middle">Targeted Edits</text>
+<rect x="848" y="337" width="156" height="20" rx="7" fill="#F0FBF6" stroke="#C5EEDB" stroke-width="0.9"/>
+<text x="926" y="350.5" font-size="10.2" font-weight="700" fill="#0D7A5B" text-anchor="middle">0 Dropped Cites</text>
+<text x="926" y="377" font-size="10" font-weight="800" fill="#4F5BF5" text-anchor="middle">Whitelist Lock</text>
+<line x1="1016" y1="326" x2="1032" y2="326" stroke="#0D946E" stroke-width="1.8" marker-end="url(#arrMint)"/>
+<rect x="1046" y="272" width="112" height="110" rx="11" fill="#DCF5E8" stroke="#9EE0C4" stroke-width="1.1"/>
+<g filter="url(#cardShadow)">
+  <rect x="1036" y="264" width="114" height="114" rx="11" fill="#FFFFFF" stroke="#0D946E" stroke-width="1.6"/>
+</g>
+<path d="M1131 264 h11 v20 l-5.5-4.5 -5.5 4.5 Z" fill="#0D946E"/>
+<text x="1045" y="286" font-size="10.8" font-weight="800" fill="#0E4234" text-anchor="start">Verified Report</text>
+<rect x="1048" y="295" width="70" height="4.5" rx="2.2" fill="#CBD5E1"/>
+<rect x="1048" y="304" width="58" height="4.5" rx="2.2" fill="#CBD5E1"/>
+<rect x="1110" y="301" width="22" height="11" rx="3.5" fill="#EEF0FF"/>
+<text x="1121" y="309.5" font-size="8" font-weight="800" fill="#4F5BF5" text-anchor="middle">[1]</text>
+<rect x="1048" y="317" width="60" height="4.5" rx="2.2" fill="#CBD5E1"/>
+<rect x="1112" y="314" width="22" height="11" rx="3.5" fill="#EEF0FF"/>
+<text x="1123" y="322.5" font-size="8" font-weight="800" fill="#4F5BF5" text-anchor="middle">[2]</text>
+<line x1="1048" y1="333" x2="1138" y2="333" stroke="#E2E8F0" stroke-width="1"/>
+<text x="1048" y="346" font-size="9.3" font-weight="700" fill="#475569" text-anchor="start">## References</text>
+<rect x="1048" y="353" width="88" height="17" rx="8.5" fill="#E3F7EE"/>
+<text x="1092" y="364.5" font-size="9.5" font-weight="800" fill="#0B7A5A" text-anchor="middle">100% Grounded</text>
+<line x1="200" y1="404" x2="200" y2="430" stroke="#6E78FA" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="600" y1="404" x2="600" y2="430" stroke="#3B82F6" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="1000" y1="404" x2="1000" y2="430" stroke="#0D946E" stroke-width="1.6" stroke-dasharray="4 3"/>
+<rect x="18" y="430" width="1164" height="38" rx="14" fill="#F2F3FF" stroke="#C6CCFF" stroke-width="1.3"/>
+<circle cx="200" cy="430" r="3.8" fill="#525EF4" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="600" cy="430" r="3.8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2"/>
+<circle cx="1000" cy="430" r="3.8" fill="#0D946E" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="30" y="438" width="146" height="22" rx="11" fill="url(#indBtn)"/>
+<text x="103" y="452.5" font-size="10.6" font-weight="800" fill="#FFFFFF" text-anchor="middle">Hard Whitelist Contract</text>
+<text x="192" y="453" font-size="12" font-weight="700" fill="#28305E" text-anchor="start">Registered Source Registry [S:12hex]  ·  Static KV-Cache Prefix  ·  Lossless Trajectories  ·  0 Internal Leaks</text>
+</svg>
