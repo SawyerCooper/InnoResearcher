@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InnoResearcher — Evidence-Grounded Deep Research Agent | SAIE, ECNU</title>
+  <meta name="description" content="InnoResearcher (DeepSeek-V4.1-Flash): Evidence-grounded, verifiable long-form deep research agent by Shanghai Institute of AI for Education (SAIE), East China Normal University. DeepResearch Bench (DRB1) 100-task showcase." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23525EF4'/%3E%3Cstop offset='100%25' stop-color='%23818CF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='10' fill='url(%23g)'/%3E%3Ccircle cx='18' cy='18' r='8' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Cpath d='M18 6v4M18 26v4M6 18h4M26 18h4' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='18' r='2.6' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient frosted lavender cloud mesh (aligned to InnoSpark visual language) -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#overview" class="brand-lockup" aria-label="InnoResearcher Home">
+        <span class="saie-mark">
+          <span class="saie-crest">SAIE</span>
+          <span class="saie-text">
+            <strong data-i18n="brand_inst_primary">Shanghai Institute of AI for Education</strong>
+            <small data-i18n="brand_inst_sub">East China Normal University</small>
+          </span>
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="product-mark">
+          <svg class="product-icon" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4F5BF5" />
+                <stop offset="100%" stop-color="#818CF8" />
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#brandGrad)" />
+            <circle cx="16" cy="16" r="6.8" fill="none" stroke="#FFFFFF" stroke-width="2.1" />
+            <path d="M16 5.5v3.2M16 23.3v3.2M5.5 16h3.2M23.3 16h3.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+            <circle cx="16" cy="16" r="2.2" fill="#FFFFFF" />
+          </svg>
+          <span class="product-name">InnoResearcher</span>
+        </span>
+      </a>
+
+      <nav class="pill-nav" aria-label="Primary Navigation">
+        <a href="#overview" class="nav-pill active" data-section="overview" data-i18n="nav_overview">Overview</a>
+        <a href="#architecture" class="nav-pill" data-section="architecture" data-i18n="nav_architecture">Architecture</a>
+        <a href="#capabilities" class="nav-pill" data-section="capabilities" data-i18n="nav_capabilities">Capabilities</a>
+        <a href="#reports" class="nav-pill" data-section="reports" data-i18n="nav_reports">100 Reports</a>
+        <a href="#ecosystem" class="nav-pill" data-section="ecosystem" data-i18n="nav_ecosystem">Ecosystem</a>
+      </nav>
+
+      <a class="header-cta" href="https://github.com/SawyerCooper/InnoResearcher" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.35 9.35 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+        </svg>
+        <span data-i18n="nav_github">GitHub Repo</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero & Interactive Research Workspace -->
+    <section id="overview" class="section hero-section">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="badge-plus">+</span>
+            <span data-i18n="hero_badge">DeepResearch Bench (DRB1) · DeepSeek-V4.1-Flash · InnoSpark Ecosystem</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="hero-line-1" data-i18n="hero_title_1">Evidence-Grounded Deep Research,</span>
+            <span class="hero-line-2" data-i18n="hero_title_2">Built for Verifiable Long-Form Synthesis</span>
+          </h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            InnoResearcher autonomously decomposes complex research questions, harvests and structures hundreds of primary sources, and synthesizes publication-grade reports with strict whitelist citation traceability.
+          </p>
+          <div class="hero-actions">
+            <a href="#reports" class="btn btn-primary">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M4 5h12M4 10h12M4 15h8" stroke-linecap="round" />
+              </svg>
+              <span data-i18n="hero_cta_primary">Explore 100 Reports</span>
+            </a>
+            <a href="https://github.com/SawyerCooper/InnoResearcher/blob/main/data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <span data-i18n="hero_cta_secondary">Inspect DRB1 JSONL</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Workspace Showcase Window (InnoSpark Hero Centerpiece Tribute) -->
+        <div class="workspace-shell" id="workspace">
+          <div class="workspace-topbar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="workspace-titlebar">
+              <span class="ws-brand-chip">InnoResearcher</span>
+              <span class="ws-sep">/</span>
+              <span id="ws-active-crumb" class="ws-crumb">Loading curated report…</span>
+            </div>
+            <a id="ws-full-md-link" class="ws-open-full" href="https://github.com/SawyerCooper/InnoResearcher/tree/main/reports" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="ws_open_full">Full Markdown on GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="workspace-grid">
+            <!-- Left Sidebar: Curated 6 Showcase Tasks -->
+            <aside class="ws-sidebar" aria-label="Curated DRB1 Reports">
+              <div class="ws-sidebar-head">
+                <span class="ws-sidebar-label" data-i18n="ws_sidebar_title">Curated Showcase (6)</span>
+                <div class="ws-lang-filter" role="group" aria-label="Sample Language Filter">
+                  <button type="button" class="mini-pill active" data-sample-lang="all" data-i18n="filter_all">All</button>
+                  <button type="button" class="mini-pill" data-sample-lang="en">EN</button>
+                  <button type="button" class="mini-pill" data-sample-lang="zh">中文</button>
+                </div>
+              </div>
+              <div id="ws-sample-list" class="ws-sample-list"></div>
+              <div class="ws-sidebar-footer">
+                <div class="ws-status-dot"></div>
+                <span data-i18n="ws_sidebar_note">Click any [n] citation in the report to inspect its verified source.</span>
+              </div>
+            </aside>
+
+            <!-- Center Pane: Rendered Report Excerpt -->
+            <article class="ws-document">
+              <div class="ws-doc-meta">
+                <span id="ws-doc-id" class="doc-chip chip-indigo">Task #71</span>
+                <span id="ws-doc-domain" class="doc-chip chip-soft">Education &amp; Jobs</span>
+                <span id="ws-doc-lang" class="doc-chip chip-outline">EN</span>
+              </div>
+              <h2 id="ws-doc-title" class="ws-doc-title">Loading report…</h2>
+              <div class="ws-prompt-box">
+                <span class="ws-prompt-label" data-i18n="ws_prompt_label">DRB1 Research Prompt</span>
+                <p id="ws-doc-prompt"></p>
+              </div>
+              <div id="ws-doc-body" class="ws-doc-body"></div>
+              <div class="ws-doc-tail">
+                <p data-i18n="ws_excerpt_note">Interactive preview displays the executive summary and opening analysis with tables. Read the complete report and full bibliography on GitHub.</p>
+                <a id="ws-tail-link" class="btn btn-primary btn-sm" href="https://github.com/SawyerCooper/InnoResearcher/tree/main/reports" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="ws_read_complete">Read Complete Report</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Right Inspector Rail: Telemetry, Active Citation & Outline -->
+            <aside class="ws-inspector" aria-label="Evidence & Citation Inspector">
+              <div class="inspector-section">
+                <div class="inspector-heading" data-i18n="ws_inspector_metrics">Report Grounding Profile</div>
+                <div class="inspector-kpis">
+                  <div class="kpi-tile">
+                    <span class="kpi-val" id="ins-sources">—</span>
+                    <span class="kpi-lbl" data-i18n="kpi_sources">Unique Sources</span>
+                  </div>
+                  <div class="kpi-tile">
+                    <span class="kpi-val" id="ins-cards">—</span>
+                    <span class="kpi-lbl" data-i18n="kpi_cards">Evidence Cards</span>
+                  </div>
+                  <div class="kpi-tile">
+                    <span class="kpi-val" id="ins-sections">—</span>
+                    <span class="kpi-lbl" data-i18n="kpi_sections">Sections</span>
+                  </div>
+                  <div class="kpi-tile">
+                    <span class="kpi-val" id="ins-tables">—</span>
+                    <span class="kpi-lbl" data-i18n="kpi_table_rows">Table Rows</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="inspector-section">
+                <div class="inspector-heading">
+                  <span data-i18n="ws_inspector_cite">Verified Citation Inspector</span>
+                  <span id="ins-cite-badge" class="cite-index-badge">[1]</span>
+                </div>
+                <div id="ins-cite-card" class="cite-card">
+                  <p class="cite-card-title" id="ins-cite-title">Select a citation pill [n] in the article</p>
+                  <p class="cite-card-host" id="ins-cite-host">—</p>
+                  <a id="ins-cite-url" class="cite-card-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="ws_verify_source">Verify Original Source ↗</a>
+                </div>
+                <div class="cite-quick-strip" id="ins-cite-strip" aria-label="Sample Citations"></div>
+              </div>
+
+              <div class="inspector-section inspector-outline-wrap">
+                <div class="inspector-heading" data-i18n="ws_inspector_outline">Full Report Outline</div>
+                <ol id="ins-outline" class="outline-list"></ol>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- 4-Metric Verified Strip -->
+        <div class="hero-stats-ribbon">
+          <div class="ribbon-card">
+            <div class="ribbon-num" id="stat-completion">100 / 100</div>
+            <div class="ribbon-label" data-i18n="stat_completion">DRB1 Completion (50 EN + 50 ZH)</div>
+          </div>
+          <div class="ribbon-card">
+            <div class="ribbon-num" id="stat-sources">183.1</div>
+            <div class="ribbon-label" data-i18n="stat_sources">Mean Unique Sources / Report</div>
+          </div>
+          <div class="ribbon-card">
+            <div class="ribbon-num" id="stat-cards">360.9</div>
+            <div class="ribbon-label" data-i18n="stat_cards">Mean Evidence Cards / Report</div>
+          </div>
+          <div class="ribbon-card">
+            <div class="ribbon-num" id="stat-grounding">100%</div>
+            <div class="ribbon-label" data-i18n="stat_grounding">Whitelist Grounding · 0 ID Leaks</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 5-Stage Pastel Layered Architecture (InnoSpark Screenshot 2 Tribute) -->
+    <section id="architecture" class="section arch-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="arch_title">Five-Stage Synergy for Verifiable Deep Research</h2>
+          <p class="section-subtitle" data-i18n="arch_subtitle">
+            InnoResearcher separates evidence discovery, structured allocation, rolling manuscript composition, and citation-preserving refinement so every claim remains auditable back to primary sources.
+          </p>
+        </div>
+
+        <div class="arch-board">
+          <!-- Tier 5 / Output: Refinement -->
+          <div class="arch-row">
+            <div class="arch-rail" data-i18n="arch_rail_refine">Verification &amp; Polish</div>
+            <div class="arch-band band-sky">
+              <div class="band-title" data-i18n="arch_s5_title">Stage 5 · Citation-Preserving Refinement Layer</div>
+              <div class="band-pills">
+                <div class="band-pill">
+                  <strong data-i18n="arch_s5_a">Targeted Diff-Patch Editor</strong>
+                  <span data-i18n="arch_s5_a_sub">Localized structural &amp; readability edits without full-doc rewrites</span>
+                </div>
+                <span class="band-connector" data-i18n="arch_s5_conn">Whitelist Guard</span>
+                <div class="band-pill">
+                  <strong data-i18n="arch_s5_b">Cross-Chapter Consistency Audit</strong>
+                  <span data-i18n="arch_s5_b_sub">Zero dropped unique citations &amp; strict numeric alignment</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 4: Sequential Rolling Manuscript -->
+          <div class="arch-row">
+            <div class="arch-rail" data-i18n="arch_rail_synth">Synthesis Engine</div>
+            <div class="arch-band band-lavender">
+              <div class="band-title" data-i18n="arch_s4_title">Stage 4 · Sequential Rolling-Manuscript Layer</div>
+              <div class="band-pills">
+                <div class="band-pill">
+                  <strong data-i18n="arch_s4_a">Context-Aware Sequential Writer</strong>
+                  <span data-i18n="arch_s4_a_sub">Maintains prior manuscript awareness across chapters</span>
+                </div>
+                <span class="band-connector" data-i18n="arch_s4_conn">Rolling Context</span>
+                <div class="band-pill">
+                  <strong data-i18n="arch_s4_b">Structured Analytical Synthesis</strong>
+                  <span data-i18n="arch_s4_b_sub">High-density comparison tables &amp; multi-source aggregation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 3: Allocation & Blueprint -->
+          <div class="arch-row">
+            <div class="arch-rail" data-i18n="arch_rail_plan">Evidence Routing</div>
+            <div class="arch-band band-amber">
+              <div class="band-title" data-i18n="arch_s3_title">Stage 3 · Evidence Allocation &amp; Blueprinting Layer</div>
+              <div class="band-pills">
+                <div class="band-pill">
+                  <strong data-i18n="arch_s3_a">Hierarchical Report Blueprint</strong>
+                  <span data-i18n="arch_s3_a_sub">Task-adaptive section architecture &amp; coverage plan</span>
+                </div>
+                <span class="band-connector" data-i18n="arch_s3_conn">Relevance Ranking</span>
+                <div class="band-pill">
+                  <strong data-i18n="arch_s3_b">Section Evidence Routing</strong>
+                  <span data-i18n="arch_s3_b_sub">Ranked primary &amp; supporting cards mapped to each chapter</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 2: Hunting & Extraction -->
+          <div class="arch-row">
+            <div class="arch-rail" data-i18n="arch_rail_hunt">Acquisition Layer</div>
+            <div class="arch-band band-mint">
+              <div class="band-title" data-i18n="arch_s2_title">Stage 2 · Multi-Round Evidence Hunting &amp; Extraction</div>
+              <div class="band-pills">
+                <div class="band-pill">
+                  <strong data-i18n="arch_s2_a">Broad Retrieval &amp; Saturation Gate</strong>
+                  <span data-i18n="arch_s2_a_sub">Iterative web/PDF exploration with gap-driven follow-ups</span>
+                </div>
+                <span class="band-connector" data-i18n="arch_s2_conn">Source Registry</span>
+                <div class="band-pill">
+                  <strong data-i18n="arch_s2_b">Structured Evidence Cards</strong>
+                  <span data-i18n="arch_s2_b_sub">Quantitative findings &amp; verifiable claims bound to source IDs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 1: Adaptive Planning -->
+          <div class="arch-row">
+            <div class="arch-rail" data-i18n="arch_rail_found">Research Framing</div>
+            <div class="arch-band band-indigo">
+              <div class="band-title" data-i18n="arch_s1_title">Stage 1 · Adaptive Planning &amp; Initial Scout</div>
+              <div class="band-pills">
+                <div class="band-pill">
+                  <strong data-i18n="arch_s1_a">Domain-Aware Query Decomposition</strong>
+                  <span data-i18n="arch_s1_a_sub">Identifies core analytical dimensions &amp; scope boundaries</span>
+                </div>
+                <span class="band-connector" data-i18n="arch_s1_conn">Scout Feedback</span>
+                <div class="band-pill">
+                  <strong data-i18n="arch_s1_b">Fail-Open Retrieval &amp; Traceable Logging</strong>
+                  <span data-i18n="arch_s1_b_sub">Resilient web/PDF ingestion with lossless trajectory records</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="arch-caption" data-i18n="arch_caption">
+          Adaptive Framing · Multi-Round Acquisition · Evidence Routing · Rolling Synthesis · Citation-Preserving Refinement
+        </p>
+
+        <!-- 3 Summary Cards Underneath (InnoSpark Screenshot 2 Bottom Cards) -->
+        <div class="summary-cards-grid">
+          <div class="summary-card">
+            <span class="tag-pill" data-i18n="sum1_tag">Evidence Grounding</span>
+            <h3 data-i18n="sum1_title">Built on Registered Sources</h3>
+            <p data-i18n="sum1_desc">
+              Every factual assertion and comparison table is anchored to registered primary documents fetched during execution, preventing hallucinated URLs or orphaned citation indices.
+            </p>
+          </div>
+          <div class="summary-card">
+            <span class="tag-pill" data-i18n="sum2_tag">Long-Form Coherence</span>
+            <h3 data-i18n="sum2_title">Rolling Manuscript Memory</h3>
+            <p data-i18n="sum2_desc">
+              Writing sequentially with prior manuscript visibility eliminates siloed repetition across chapters while maintaining rich quantitative detail and consistent analytical framing.
+            </p>
+          </div>
+          <div class="summary-card">
+            <span class="tag-pill" data-i18n="sum3_tag">Backbone Efficiency</span>
+            <h3 data-i18n="sum3_title">High Density on Flash Models</h3>
+            <p data-i18n="sum3_desc">
+              Engineered on DeepSeek-V4.1-Flash to deliver an average of 183.1 unique sources and 360.9 evidence cards per task across all 22 DRB1 domains without frontier-model cost bloat.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Core Capabilities + Dark Data Showcase (InnoSpark Screenshot 3 Tribute) -->
+    <section id="capabilities" class="section caps-section">
+      <div class="container">
+        <div class="caps-grid">
+          <!-- Left Column: Narrative + 4 Stacked Soft-Lavender Feature Cards -->
+          <div class="caps-left">
+            <h2 class="caps-heading">
+              <span>InnoResearcher</span>
+              <span class="caps-heading-sub" data-i18n="caps_title_sub">Engineered for Verifiable Research Depth</span>
+            </h2>
+            <p class="caps-intro" data-i18n="caps_intro">
+              Developed at the Shanghai Institute of AI for Education (ECNU), InnoResearcher pairs a lightweight DeepSeek-V4.1-Flash backbone with disciplined evidence routing, sequential synthesis, and hard citation contracts—achieving 100/100 clean completion on DeepResearch Bench (DRB1).
+            </p>
+
+            <div class="pillar-stack">
+              <div class="pillar-card pillar-highlight">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M10 2.5 16.5 5v4.8c0 4-2.7 6.8-6.5 7.7-3.8-.9-6.5-3.7-6.5-7.7V5L10 2.5Z" />
+                    <path d="m7.3 10.2 1.8 1.8 3.7-3.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 data-i18n="pil1_title">Strict Whitelist Citation Traceability</h3>
+                  <p data-i18n="pil1_desc">18,308 total reference entries verified across 100 tasks with zero internal-ID leaks, zero inline URL clutter, and a 0.9999 mean structural grounding score.</p>
+                </div>
+              </div>
+
+              <div class="pillar-card">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <circle cx="9.5" cy="9.5" r="5.5" />
+                    <path d="m14 14 3.5 3.5M9.5 6.8v5.4M6.8 9.5h5.4" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 data-i18n="pil2_title">Deep Multi-Source Acquisition</h3>
+                  <p data-i18n="pil2_desc">From 69 up to 369 unique verified sources per report (median 180), backed by 162–738 structured evidence cards spanning academic papers, policy reports, and live web data.</p>
+                </div>
+              </div>
+
+              <div class="pillar-card">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <rect x="3" y="3.5" width="14" height="13" rx="2" />
+                    <path d="M3 8h14M8.5 8v8.5" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 data-i18n="pil3_title">Quantitative Tables &amp; Analytical Rigor</h3>
+                  <p data-i18n="pil3_desc">Prioritizes structured multi-dimensional comparison tables, explicit statistical boundaries, and cross-source reconciliation over generic bullet summaries.</p>
+                </div>
+              </div>
+
+              <div class="pillar-card">
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <circle cx="10" cy="10" r="7" />
+                    <path d="M3.5 10h13M10 3a10.5 10.5 0 0 1 0 14M10 3a10.5 10.5 0 0 0 0 14" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 data-i18n="pil4_title">Balanced Bilingual Coverage (22 Domains)</h3>
+                  <p data-i18n="pil4_desc">Equally engineered for 50 English and 50 Chinese PhD-level tasks across Education, Science &amp; Tech, Finance, Law, History, Software, and Health.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Two High-Contrast Dark Indigo Data Cards -->
+          <div class="caps-right">
+            <!-- Dark Card 1: Official DRB1 GPT-5.5 Status / Score Chart Slot -->
+            <div class="dark-card">
+              <div class="dark-card-head">
+                <div>
+                  <div class="dark-eyebrow" data-i18n="dc1_eyebrow">DeepResearch Bench (DRB1 · GPT-5.5)</div>
+                  <h3 class="dark-title" data-i18n="dc1_title">Official Leaderboard Verification</h3>
+                </div>
+                <span id="official-status-pill" class="status-pill status-pending" data-i18n="dc1_status_pending">Verification In Progress</span>
+              </div>
+              <div id="official-score-panel" class="dark-card-body"></div>
+              <div class="dark-card-foot" id="official-score-foot"></div>
+            </div>
+
+            <!-- Dark Card 2: 100-Task Evidence Depth Across 22 Domains -->
+            <div class="dark-card">
+              <div class="dark-card-head">
+                <div>
+                  <div class="dark-eyebrow" data-i18n="dc2_eyebrow">100-Task Verified Telemetry</div>
+                  <h3 class="dark-title" data-i18n="dc2_title">Evidence &amp; Source Depth by Domain</h3>
+                </div>
+                <button type="button" id="toggle-domains-btn" class="dark-toggle-btn" data-i18n="dc2_show_all">Show all 22</button>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><i class="dot-src"></i><span data-i18n="legend_src">Avg. Unique Sources</span></span>
+                <span class="legend-item"><i class="dot-crd"></i><span data-i18n="legend_crd">Avg. Evidence Cards</span></span>
+              </div>
+              <div id="domain-chart-wrap" class="domain-chart-wrap"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Searchable 100-Task DRB1 Corpus Explorer -->
+    <section id="reports" class="section reports-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="rep_title">All 100 DRB1 Reports, Open for Inspection</h2>
+          <p class="section-subtitle" data-i18n="rep_subtitle">
+            Browse every generated English and Chinese research report directly on GitHub or inspect the exact JSONL artifact submitted to DeepResearch Bench.
+          </p>
+        </div>
+
+        <div class="explorer-card">
+          <div class="explorer-toolbar">
+            <div class="search-wrap">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="9" cy="9" r="5.8" />
+                <path d="m13.5 13.5 3.5 3.5" stroke-linecap="round" />
+              </svg>
+              <input id="catalog-search" type="search" placeholder="Search by ID, title, prompt, or domain…" data-i18n-placeholder="rep_search_ph" />
+            </div>
+
+            <div class="toolbar-controls">
+              <div class="seg-tabs" role="group" aria-label="Filter reports by language">
+                <button type="button" class="seg-tab active" data-cat-lang="all" data-i18n="rep_tab_all">All (100)</button>
+                <button type="button" class="seg-tab" data-cat-lang="en">EN (50)</button>
+                <button type="button" class="seg-tab" data-cat-lang="zh">中文 (50)</button>
+              </div>
+              <select id="catalog-domain" class="domain-select" aria-label="Filter by domain">
+                <option value="all" data-i18n="rep_all_domains">All 22 Domains</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="explorer-count-bar">
+            <span id="catalog-count">Showing 100 of 100 reports</span>
+            <a class="jsonl-chip" href="https://github.com/SawyerCooper/InnoResearcher/blob/main/data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="rep_jsonl_link">Download / View Official JSONL (17.5 MB) ↗</span>
+            </a>
+          </div>
+
+          <div class="table-scroll">
+            <table class="catalog-table">
+              <thead>
+                <tr>
+                  <th data-i18n="th_id">ID</th>
+                  <th data-i18n="th_lang">Lang</th>
+                  <th data-i18n="th_domain">Domain</th>
+                  <th data-i18n="th_title">Generated Report Title</th>
+                  <th class="num" data-i18n="th_sources">Sources</th>
+                  <th class="num" data-i18n="th_cards">Cards</th>
+                  <th class="act" data-i18n="th_action">Inspect</th>
+                </tr>
+              </thead>
+              <tbody id="catalog-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 启创·InnoSpark Ecosystem & Submission Metadata -->
+    <section id="ecosystem" class="section eco-section">
+      <div class="container">
+        <div class="eco-banner">
+          <div class="eco-head">
+            <span class="tag-pill" data-i18n="eco_tag">「启创·InnoSpark」 Intelligent Education Ecosystem</span>
+            <h2 class="eco-title" data-i18n="eco_title">Connecting Foundation Models, Verifiable Knowledge &amp; Research Agents</h2>
+            <p class="eco-desc" data-i18n="eco_desc">
+              InnoResearcher is developed within the research ecosystem of the Shanghai Institute of AI for Education (ECNU), complementing the 「启创·InnoSpark」 suite of educational foundation models, knowledge engines, and agent platforms.
+            </p>
+          </div>
+
+          <div class="eco-cards">
+            <a class="eco-card" href="https://innospark.cn/" target="_blank" rel="noopener noreferrer">
+              <span class="eco-role" data-i18n="eco_c1_role">Foundation Model</span>
+              <strong>InnoSpark</strong>
+              <p data-i18n="eco_c1_desc">Education-specialized foundation LLM built for pedagogy, reasoning, and personalized learning.</p>
+            </a>
+            <a class="eco-card" href="https://innospark.cn/#nest" target="_blank" rel="noopener noreferrer">
+              <span class="eco-role" data-i18n="eco_c2_role">Knowledge Engine</span>
+              <strong>InnoNest</strong>
+              <p data-i18n="eco_c2_desc">Structured, traceable educational knowledge engine grounding downstream generation.</p>
+            </a>
+            <a class="eco-card" href="https://innospark.cn/" target="_blank" rel="noopener noreferrer">
+              <span class="eco-role" data-i18n="eco_c3_role">Agent Platform</span>
+              <strong>InnoAgent</strong>
+              <p data-i18n="eco_c3_desc">Task planning, memory, and multi-agent execution middle platform for real-world scenarios.</p>
+            </a>
+            <div class="eco-card eco-card-active">
+              <span class="eco-role" data-i18n="eco_c4_role">Deep Research Agent</span>
+              <strong>InnoResearcher</strong>
+              <p data-i18n="eco_c4_desc">Autonomous evidence-grounded long-form research synthesis across 22 academic &amp; applied domains.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submission Metadata & BibTeX -->
+        <div class="meta-grid">
+          <div class="meta-card">
+            <h3 data-i18n="meta_title">Benchmark Submission Profile</h3>
+            <dl class="meta-dl">
+              <div>
+                <dt data-i18n="meta_k1">System Name</dt>
+                <dd>InnoResearcher (DeepSeek-V4.1-Flash)</dd>
+              </div>
+              <div>
+                <dt data-i18n="meta_k2">Institution</dt>
+                <dd data-i18n="meta_v2">Shanghai Institute of AI for Education, East China Normal University</dd>
+              </div>
+              <div>
+                <dt data-i18n="meta_k3">License / Code Status</dt>
+                <dd data-i18n="meta_v3">Proprietary (Closed-Source System; 100 DRB1 Reports Open for Verification)</dd>
+              </div>
+              <div>
+                <dt data-i18n="meta_k4">Submission Artifact</dt>
+                <dd><a href="https://github.com/SawyerCooper/InnoResearcher/blob/main/data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl" target="_blank" rel="noopener noreferrer">data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl</a></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="meta-card">
+            <div class="meta-card-head">
+              <h3 data-i18n="bib_title">Citation</h3>
+              <button type="button" id="copy-bib-btn" class="mini-copy-btn" data-i18n="bib_copy">Copy BibTeX</button>
+            </div>
+            <pre id="bibtex-block" class="bibtex-pre"><code>@misc{innoresearcher2026,
+  title  = {InnoResearcher: Evidence-Grounded Deep Research Agent
+            with Sequential Rolling-Manuscript Synthesis},
+  author = {{InnoResearcher Team}},
+  howpublished = {Shanghai Institute of AI for Education,
+                  East China Normal University},
+  year   = {2026},
+  url    = {https://sawyercooper.github.io/InnoResearcher/}
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>InnoResearcher Team</strong>
+        <span data-i18n="footer_org">Shanghai Institute of AI for Education, East China Normal University (ECNU)</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/SawyerCooper/InnoResearcher" target="_blank" rel="noopener noreferrer" data-i18n="footer_repo">GitHub Repository</a>
+        <a href="https://github.com/SawyerCooper/InnoResearcher/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer_contact">Contact / Issues</a>
+        <a href="https://innospark.cn/" target="_blank" rel="noopener noreferrer" data-i18n="footer_innospark">启创·InnoSpark</a>
+        <a href="https://github.com/Ayanami0730/deep_research_bench" target="_blank" rel="noopener noreferrer">DeepResearch Bench</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bottom-right Floating Circular Language Switcher (exact InnoSpark FAB placement) -->
+  <button type="button" id="lang-fab" class="lang-fab" aria-label="Switch language" title="Switch language / 切换语言">中文</button>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

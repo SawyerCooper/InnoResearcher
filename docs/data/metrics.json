@@ -1,0 +1,224 @@
+{
+  "system_name": "InnoResearcher (DeepSeek-V4.1-Flash)",
+  "backbone": "DeepSeek-V4.1-Flash",
+  "institution_en": "Shanghai Institute of AI for Education, East China Normal University",
+  "institution_zh": "华东师范大学 · 上海智能教育研究院",
+  "repository_url": "https://github.com/SawyerCooper/InnoResearcher",
+  "pages_url": "https://sawyercooper.github.io/InnoResearcher/",
+  "official_drb1_gpt55": {
+    "status": "pending",
+    "runs": 3,
+    "judge": "GPT-5.5",
+    "note_en": "All 100 DRB1 articles have been delivered to the DeepResearch Bench team; official 3-run GPT-5.5 RACE average will be published here upon verification.",
+    "note_zh": "DRB1 全量 100 题报告已提交至官方团队；完成 3 轮 GPT-5.5 RACE 独立复核取平均后，将第一时间在此更新正式榜单成绩。",
+    "overall": null,
+    "comprehensiveness": null,
+    "insight": null,
+    "instruction_following": null,
+    "readability": null,
+    "updated_at": "2026-12"
+  },
+  "corpus": {
+    "total_tasks": 100,
+    "zh_tasks": 50,
+    "en_tasks": 50,
+    "domains_covered": 22,
+    "completion_rate_pct": 100.0,
+    "editor_errors": 0,
+    "low_evidence_tasks": 0,
+    "internal_leaks": 0,
+    "min_grounding_reward": 0.9996,
+    "mean_grounding_reward": 0.9999,
+    "mean_unique_sources": 183.1,
+    "median_unique_sources": 180,
+    "min_unique_sources": 69,
+    "max_unique_sources": 369,
+    "total_reference_entries": 18308,
+    "mean_evidence_cards": 360.9,
+    "median_evidence_cards": 348,
+    "min_evidence_cards": 162,
+    "max_evidence_cards": 738,
+    "zh_mean_body_chars": 53853,
+    "en_mean_body_chars": 156141,
+    "mean_body_chars": 104997,
+    "total_corpus_chars": 13281584
+  },
+  "domains": [
+    {
+      "topic": "Science & Technology",
+      "topic_zh": "科学与技术",
+      "count": 16,
+      "avg_sources": 193.2,
+      "avg_cards": 403.3,
+      "avg_body_chars": 109212
+    },
+    {
+      "topic": "Finance & Business",
+      "topic_zh": "金融与商业",
+      "count": 14,
+      "avg_sources": 190.6,
+      "avg_cards": 372.5,
+      "avg_body_chars": 100745
+    },
+    {
+      "topic": "Software Development",
+      "topic_zh": "软件开发",
+      "count": 10,
+      "avg_sources": 178.8,
+      "avg_cards": 318.6,
+      "avg_body_chars": 96648
+    },
+    {
+      "topic": "Education & Jobs",
+      "topic_zh": "教育与就业",
+      "count": 8,
+      "avg_sources": 196.5,
+      "avg_cards": 372.5,
+      "avg_body_chars": 120938
+    },
+    {
+      "topic": "Health",
+      "topic_zh": "医疗与健康",
+      "count": 8,
+      "avg_sources": 186,
+      "avg_cards": 406,
+      "avg_body_chars": 96732
+    },
+    {
+      "topic": "Hardware",
+      "topic_zh": "硬件工程",
+      "count": 4,
+      "avg_sources": 201,
+      "avg_cards": 384,
+      "avg_body_chars": 93018
+    },
+    {
+      "topic": "Art & Design",
+      "topic_zh": "艺术与设计",
+      "count": 4,
+      "avg_sources": 194.2,
+      "avg_cards": 323.2,
+      "avg_body_chars": 102555
+    },
+    {
+      "topic": "History",
+      "topic_zh": "历史学",
+      "count": 4,
+      "avg_sources": 192.8,
+      "avg_cards": 337.8,
+      "avg_body_chars": 121386
+    },
+    {
+      "topic": "Literature",
+      "topic_zh": "文学研究",
+      "count": 4,
+      "avg_sources": 190.8,
+      "avg_cards": 399.8,
+      "avg_body_chars": 113241
+    },
+    {
+      "topic": "Industrial",
+      "topic_zh": "工业制造",
+      "count": 4,
+      "avg_sources": 165,
+      "avg_cards": 324.5,
+      "avg_body_chars": 106288
+    },
+    {
+      "topic": "Home & Hobbies",
+      "topic_zh": "家居与兴趣",
+      "count": 2,
+      "avg_sources": 205.5,
+      "avg_cards": 340,
+      "avg_body_chars": 111482
+    },
+    {
+      "topic": "Software",
+      "topic_zh": "软件应用",
+      "count": 2,
+      "avg_sources": 191,
+      "avg_cards": 381,
+      "avg_body_chars": 92486
+    },
+    {
+      "topic": "Crime & Law",
+      "topic_zh": "法律与犯罪",
+      "count": 2,
+      "avg_sources": 176,
+      "avg_cards": 348.5,
+      "avg_body_chars": 119254
+    },
+    {
+      "topic": "Games",
+      "topic_zh": "游戏产业",
+      "count": 2,
+      "avg_sources": 169,
+      "avg_cards": 345,
+      "avg_body_chars": 123578
+    },
+    {
+      "topic": "Transportation",
+      "topic_zh": "交通运输",
+      "count": 2,
+      "avg_sources": 163,
+      "avg_cards": 357.5,
+      "avg_body_chars": 95718
+    },
+    {
+      "topic": "Entertainment",
+      "topic_zh": "娱乐文化",
+      "count": 2,
+      "avg_sources": 162,
+      "avg_cards": 283,
+      "avg_body_chars": 109915
+    },
+    {
+      "topic": "Religion",
+      "topic_zh": "宗教与哲学",
+      "count": 2,
+      "avg_sources": 159.5,
+      "avg_cards": 296.5,
+      "avg_body_chars": 128499
+    },
+    {
+      "topic": "Fashion & Beauty",
+      "topic_zh": "时尚与美妆",
+      "count": 2,
+      "avg_sources": 159.5,
+      "avg_cards": 356,
+      "avg_body_chars": 103095
+    },
+    {
+      "topic": "Travel",
+      "topic_zh": "旅行交通",
+      "count": 2,
+      "avg_sources": 152.5,
+      "avg_cards": 320,
+      "avg_body_chars": 85832
+    },
+    {
+      "topic": "Social Life",
+      "topic_zh": "社会生活",
+      "count": 2,
+      "avg_sources": 150,
+      "avg_cards": 288,
+      "avg_body_chars": 85028
+    },
+    {
+      "topic": "Food & Dining",
+      "topic_zh": "食品与餐饮",
+      "count": 2,
+      "avg_sources": 143.5,
+      "avg_cards": 367,
+      "avg_body_chars": 105348
+    },
+    {
+      "topic": "Sports & Fitness",
+      "topic_zh": "体育与健身",
+      "count": 2,
+      "avg_sources": 130.5,
+      "avg_cards": 284,
+      "avg_body_chars": 83809
+    }
+  ]
+}

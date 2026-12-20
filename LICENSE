@@ -1,0 +1,33 @@
+Proprietary License — Open for Benchmark Verification & Inspection
+
+Copyright (c) 2026 InnoResearcher Team
+Shanghai Institute of AI for Education, East China Normal University (ECNU)
+All rights reserved.
+
+1. Scope of This Repository
+This repository publishes the DeepResearch Bench (DRB1) generated evaluation
+artifacts (`data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl` and `reports/*.md`)
+and the accompanying static project showcase (`docs/`) for the closed-source
+system InnoResearcher (DeepSeek-V4.1-Flash).
+
+2. Permitted Uses (Inspection & Benchmark Verification)
+Permission is hereby granted, free of charge, to any individual, academic
+researcher, or benchmark maintainer (including the DeepResearch Bench team) to:
+  (a) View, read, and inspect the published reports and showcase website;
+  (b) Download and process `data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl`
+      solely for automated or manual benchmark evaluation, leaderboard
+      verification, and reproducible academic comparison, with attribution
+      to InnoResearcher (Shanghai Institute of AI for Education, ECNU).
+
+3. Reserved Rights
+  (a) The InnoResearcher agent system, source code, orchestration pipelines,
+      prompts, and internal configurations are proprietary and are not licensed
+      for use, copying, modification, or redistribution.
+  (b) Commercial use, bulk scraping for model training/distillation, or
+      redistribution of the published reports as a standalone dataset or
+      commercial product is prohibited without prior written permission from
+      the copyright holder.
+
+4. Disclaimer
+THE PUBLISHED REPORTS AND WEBSITE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED.
