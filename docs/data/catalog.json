@@ -54,20 +54,6 @@
     "curated": true
   },
   {
-    "id": 1,
-    "lang": "zh",
-    "topic": "Finance & Business",
-    "topic_zh": "金融与商业",
-    "title": "中国九阶层收入与家庭财务状况：分层实证、中产口径与规模测算",
-    "prompt": "收集整理目前中国9阶层实际收入和财务状况，特别研究得出中国的中产有哪些特点，实际中产人数，财力等等",
-    "unique_sources": 172,
-    "evidence_cards": 378,
-    "body_chars": 57665,
-    "report_path": "reports/zh/001.md",
-    "curated": true,
-    "collection": "drb1"
-  },
-  {
     "id": 2,
     "lang": "zh",
     "topic": "Finance & Business",
@@ -78,20 +64,6 @@
     "evidence_cards": 507,
     "body_chars": 49198,
     "report_path": "reports/zh/002.md",
-    "curated": false,
-    "collection": "drb1"
-  },
-  {
-    "id": 3,
-    "lang": "zh",
-    "topic": "Finance & Business",
-    "topic_zh": "金融与商业",
-    "title": "低利率与直接融资跃升下的赛道排序：中国金融业2026—2030年趋势与细分领域上升空间研判",
-    "prompt": "中国金融未来的发展趋势，未来哪一个细分领域（例如投行、pe、固收等）更有上升空间",
-    "unique_sources": 198,
-    "evidence_cards": 325,
-    "body_chars": 66436,
-    "report_path": "reports/zh/003.md",
     "curated": false,
     "collection": "drb1"
   },
@@ -110,20 +82,6 @@
     "collection": "drb1"
   },
   {
-    "id": 5,
-    "lang": "zh",
-    "topic": "Finance & Business",
-    "topic_zh": "金融与商业",
-    "title": "国内金融机构投资借贷关系的分层结构与系统性风险建模：机制、方法比较与监管出口",
-    "prompt": "调研国内金融机构之间的投资借贷关系与系统性风险的联系？对不同层次或类型的借贷关系和风险建模",
-    "unique_sources": 218,
-    "evidence_cards": 412,
-    "body_chars": 59798,
-    "report_path": "reports/zh/005.md",
-    "curated": false,
-    "collection": "drb1"
-  },
-  {
     "id": 6,
     "lang": "zh",
     "topic": "Finance & Business",
@@ -134,21 +92,7 @@
     "evidence_cards": 563,
     "body_chars": 82996,
     "report_path": "reports/zh/006.md",
-    "curated": false,
-    "collection": "drb1"
-  },
-  {
-    "id": 7,
-    "lang": "zh",
-    "topic": "Finance & Business",
-    "topic_zh": "金融与商业",
-    "title": "房地产低迷与地方财政收入：规模、税种传导、区域分化及缓冲后的净影响",
-    "prompt": "在当前中国房地产市场低迷的情况下，政府税收减少，这会多大程度上影响地方政府的财政收入",
-    "unique_sources": 187,
-    "evidence_cards": 396,
-    "body_chars": 39471,
-    "report_path": "reports/zh/007.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -162,7 +106,7 @@
     "evidence_cards": 481,
     "body_chars": 49899,
     "report_path": "reports/zh/008.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -190,7 +134,7 @@
     "evidence_cards": 440,
     "body_chars": 69802,
     "report_path": "reports/zh/010.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -260,7 +204,7 @@
     "evidence_cards": 283,
     "body_chars": 71106,
     "report_path": "reports/zh/015.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -274,7 +218,7 @@
     "evidence_cards": 474,
     "body_chars": 79415,
     "report_path": "reports/zh/016.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -288,7 +232,7 @@
     "evidence_cards": 406,
     "body_chars": 43917,
     "report_path": "reports/zh/017.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -316,7 +260,7 @@
     "evidence_cards": 302,
     "body_chars": 67490,
     "report_path": "reports/zh/019.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -330,7 +274,7 @@
     "evidence_cards": 208,
     "body_chars": 65637,
     "report_path": "reports/zh/020.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -348,20 +292,6 @@
     "collection": "drb1"
   },
   {
-    "id": 22,
-    "lang": "zh",
-    "topic": "Education & Jobs",
-    "topic_zh": "教育与就业",
-    "title": "艺术生就业突围：多元职业路径、收入形成与制度环境调研",
-    "prompt": "中国的艺术生就业领域长期以来较为单一，主要集中在传统艺术机构、教育部门或文创企业。随着社会的发展，艺术与科技、商业、教育等领域的边界正在模糊，为艺术生提供了更广阔的职业发展空间。然请为我调研：艺术生如何突破传统就业领域的限制，实现多元化职业发展？当前社会评价体系如何影响艺术人才的发展空间与收入水平？知识产权保护与文化消费升级能否有效提升艺术人才经济待遇？不同国家在艺术人才社会地位提升方面有哪些可借鉴的经验与模式？",
-    "unique_sources": 103,
-    "evidence_cards": 166,
-    "body_chars": 45188,
-    "report_path": "reports/zh/022.md",
-    "curated": false,
-    "collection": "drb1"
-  },
-  {
     "id": 23,
     "lang": "zh",
     "topic": "Education & Jobs",
@@ -372,7 +302,7 @@
     "evidence_cards": 343,
     "body_chars": 40836,
     "report_path": "reports/zh/023.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -386,7 +316,7 @@
     "evidence_cards": 508,
     "body_chars": 61501,
     "report_path": "reports/zh/024.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -414,7 +344,7 @@
     "evidence_cards": 376,
     "body_chars": 70404,
     "report_path": "reports/zh/026.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -428,7 +358,7 @@
     "evidence_cards": 412,
     "body_chars": 50159,
     "report_path": "reports/zh/027.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -442,21 +372,7 @@
     "evidence_cards": 431,
     "body_chars": 51042,
     "report_path": "reports/zh/028.md",
-    "curated": false,
-    "collection": "drb1"
-  },
-  {
-    "id": 29,
-    "lang": "zh",
-    "topic": "Literature",
-    "topic_zh": "文学研究",
-    "title": "50年代至今中国大陆中国古代文学头部学者知识背景差异调查：代际、机构与师承的加权比较",
-    "prompt": "50年代至今，中国大陆中国古代文学研究头部学者知识背景差异调查\n具体做法：收集整理50年代至今从事中国古代文学学科研究的头部学者的毕业院校、院校学科总体偏向，及专业、学历、工作经历、导师的专业背景等，和不同时期的文艺方针、学术潮流等时代背景，加权计算，分析比较得出某个特定时期的学者学科背景同异，以及个人的知识构成。",
-    "unique_sources": 255,
-    "evidence_cards": 551,
-    "body_chars": 57645,
-    "report_path": "reports/zh/029.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -484,21 +400,7 @@
     "evidence_cards": 291,
     "body_chars": 52004,
     "report_path": "reports/zh/031.md",
-    "curated": false,
-    "collection": "drb1"
-  },
-  {
-    "id": 32,
-    "lang": "zh",
-    "topic": "History",
-    "topic_zh": "历史学",
-    "title": "中国历史学界1937—1949年抗战史与战后史研究：学术版图、五轴比较与选题潜力评估",
-    "prompt": "收集整理目前中国历史学界对1937-1949年（抗日战争以及战后）研究的成果和相关论著，横向对比分析这些成果的研究领域、研究视角、研究方法、理论运用、研究结论等方面，并为我预测未来最有研究潜力和研究空间的2-3个选题。",
-    "unique_sources": 201,
-    "evidence_cards": 357,
-    "body_chars": 56985,
-    "report_path": "reports/zh/032.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -512,7 +414,7 @@
     "evidence_cards": 372,
     "body_chars": 49052,
     "report_path": "reports/zh/033.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -526,20 +428,6 @@
     "evidence_cards": 359,
     "body_chars": 44781,
     "report_path": "reports/zh/034.md",
-    "curated": false,
-    "collection": "drb1"
-  },
-  {
-    "id": 35,
-    "lang": "zh",
-    "topic": "Industrial",
-    "topic_zh": "工业制造",
-    "title": "从“核拨制”到“厂网一体、按效付费”：市政污水收集处理降本增效与雨污协同操作方案",
-    "prompt": "市政污水收集和处理大部分城市采取的模式是核拨制，但这种机制造成了效率的不足，作为政府管理部门有何种操作性比较强的方案实现高效？（考虑排水系统建设，运营，维护，改造，应急等各方面的成本，同时考虑与雨水排洪排涝之间的协作关系，如何共同运作，降低成本，实现良性循环）",
-    "unique_sources": 136,
-    "evidence_cards": 287,
-    "body_chars": 50100,
-    "report_path": "reports/zh/035.md",
     "curated": false,
     "collection": "drb1"
   },
@@ -568,7 +456,7 @@
     "evidence_cards": 375,
     "body_chars": 60218,
     "report_path": "reports/zh/037.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -600,20 +488,6 @@
     "collection": "drb1"
   },
   {
-    "id": 40,
-    "lang": "zh",
-    "topic": "Crime & Law",
-    "topic_zh": "法律与犯罪",
-    "title": "中国死刑立即执行、死缓与终身监禁：适用规模、变更路径与废除条件的量化评估",
-    "prompt": "中国当前的刑罚体系中，死刑、死刑缓期执行、终身监禁的数量、比例、减刑率。 你能否结合中国刑罚执行的全部数据，进行量化分析？更进一步，能否评估出中国预计什么时候会彻底废除死刑？",
-    "unique_sources": 159,
-    "evidence_cards": 356,
-    "body_chars": 36064,
-    "report_path": "reports/zh/040.md",
-    "curated": false,
-    "collection": "drb1"
-  },
-  {
     "id": 41,
     "lang": "zh",
     "topic": "Entertainment",
@@ -638,7 +512,7 @@
     "evidence_cards": 178,
     "body_chars": 33121,
     "report_path": "reports/zh/042.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -652,7 +526,7 @@
     "evidence_cards": 372,
     "body_chars": 56601,
     "report_path": "reports/zh/043.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -680,21 +554,7 @@
     "evidence_cards": 322,
     "body_chars": 50006,
     "report_path": "reports/zh/045.md",
-    "curated": false,
-    "collection": "drb1"
-  },
-  {
-    "id": 46,
-    "lang": "zh",
-    "topic": "Home & Hobbies",
-    "topic_zh": "家居与兴趣",
-    "title": "动力重构与制度换轨：未来十年中国房地产可持续发展的政策、资金与导向",
-    "prompt": "房地产行业可持续发展的动力是什么？未来10年国家在政策、资金、导向如何促进该行业有序、良性地发展。",
-    "unique_sources": 213,
-    "evidence_cards": 359,
-    "body_chars": 61798,
-    "report_path": "reports/zh/046.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -750,7 +610,7 @@
     "evidence_cards": 284,
     "body_chars": 45783,
     "report_path": "reports/zh/050.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -778,7 +638,7 @@
     "evidence_cards": 363,
     "body_chars": 147616,
     "report_path": "reports/en/052.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -806,7 +666,7 @@
     "evidence_cards": 287,
     "body_chars": 166449,
     "report_path": "reports/en/054.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -848,7 +708,7 @@
     "evidence_cards": 413,
     "body_chars": 161580,
     "report_path": "reports/en/057.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -862,7 +722,7 @@
     "evidence_cards": 273,
     "body_chars": 117279,
     "report_path": "reports/en/058.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -876,7 +736,7 @@
     "evidence_cards": 251,
     "body_chars": 137865,
     "report_path": "reports/en/059.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -890,7 +750,7 @@
     "evidence_cards": 358,
     "body_chars": 208522,
     "report_path": "reports/en/060.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -946,7 +806,7 @@
     "evidence_cards": 377,
     "body_chars": 197504,
     "report_path": "reports/en/064.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -988,7 +848,7 @@
     "evidence_cards": 388,
     "body_chars": 133158,
     "report_path": "reports/en/067.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -1002,7 +862,7 @@
     "evidence_cards": 333,
     "body_chars": 145134,
     "report_path": "reports/en/068.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -1058,7 +918,7 @@
     "evidence_cards": 555,
     "body_chars": 161341,
     "report_path": "reports/en/072.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -1072,7 +932,7 @@
     "evidence_cards": 261,
     "body_chars": 205887,
     "report_path": "reports/en/073.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -1086,7 +946,7 @@
     "evidence_cards": 285,
     "body_chars": 182740,
     "report_path": "reports/en/074.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -1114,7 +974,7 @@
     "evidence_cards": 512,
     "body_chars": 136765,
     "report_path": "reports/en/076.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -1142,7 +1002,7 @@
     "evidence_cards": 345,
     "body_chars": 115722,
     "report_path": "reports/en/078.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -1212,7 +1072,7 @@
     "evidence_cards": 491,
     "body_chars": 140157,
     "report_path": "reports/en/083.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -1226,7 +1086,7 @@
     "evidence_cards": 314,
     "body_chars": 138083,
     "report_path": "reports/en/084.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -1254,7 +1114,7 @@
     "evidence_cards": 333,
     "body_chars": 145980,
     "report_path": "reports/en/086.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -1268,7 +1128,7 @@
     "evidence_cards": 423,
     "body_chars": 208608,
     "report_path": "reports/en/087.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -1296,7 +1156,7 @@
     "evidence_cards": 349,
     "body_chars": 190608,
     "report_path": "reports/en/089.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {
@@ -1310,7 +1170,7 @@
     "evidence_cards": 341,
     "body_chars": 202443,
     "report_path": "reports/en/090.md",
-    "curated": false,
+    "curated": true,
     "collection": "drb1"
   },
   {

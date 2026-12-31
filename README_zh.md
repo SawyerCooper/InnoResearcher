@@ -42,7 +42,7 @@
 
 除通用公网研究基准外，InnoResearcher 的可插拔检索架构可无缝对接垂直专业知识库——我们在**67 万篇中文教育学学术论文库（`edu_paper`）**专题实证中，结合 `Semantic Scholar` 国际文献跨语种融合，系统完成了覆盖**高等教育、职业教育与基础教育**全学段的三篇深度专题报告，全面输出标准 **GB/T 7714** 参考文献著录，实现 **`1.000`** 结构化引用精度与零幻觉溯源。
 
-本公开仓库完整提供可运行的 **5 阶段 `innoresearcher` 开源引擎代码**（`src/innoresearcher/`）、**DRB1** 100 道基准题的官方提交文件（[`data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl`](data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl)）、全部 **103 篇独立可读 Markdown 报告**（[`reports/zh/`](reports/zh/)、[`reports/en/`](reports/en/) 与 [`reports/edu/`](reports/edu/)），以及交互式**项目主页**（国内直连：[innoresearcher-home.innospark.cn](https://innoresearcher-home.innospark.cn/?lang=zh) · GitHub Pages 镜像：[sawyercooper.github.io/InnoResearcher](https://sawyercooper.github.io/InnoResearcher/?lang=zh)）。
+本公开仓库完整提供可运行的 **5 阶段 `innoresearcher` 开源引擎代码**（`src/innoresearcher/`）、**DRB1** 100 道基准题的官方提交文件（[`data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl`](data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl)）、独立可读 Markdown 报告（[`reports/zh/`](reports/zh/)、[`reports/en/`](reports/en/) 与 [`reports/edu/`](reports/edu/)），以及交互式**项目主页**（国内直连：[innoresearcher-home.innospark.cn](https://innoresearcher-home.innospark.cn/?lang=zh) · GitHub Pages 镜像：[sawyercooper.github.io/InnoResearcher](https://sawyercooper.github.io/InnoResearcher/?lang=zh) —— 线上展示 **93 篇精选公开报告**，其中 **48 篇**支持交互工作台全文阅读与逐条溯源）。
 
 ---
 
@@ -177,7 +177,7 @@ uv run innoresearcher run \
 
 ## 精选报告导览
 
-以下 **9 篇精选报告**（含 3 篇 67 万中文教育论文库实证 + 6 篇跨学科 DRB1 代表报告）均可在[在线交互工作台](https://innoresearcher-home.innospark.cn/?lang=zh#workspace)完整滚动阅读、按章跳转并点击任意 `[n]` 核验原始网页、DOI 或 GB/T 7714 期刊引文：
+**48 篇精选报告**（含 3 篇 67 万中文教育论文库实证 + 45 篇跨学科 DRB1 代表报告）均可在[在线交互工作台](https://innoresearcher-home.innospark.cn/?lang=zh#workspace)完整滚动阅读、按章跳转并点击任意 `[n]` 核验原始网页、DOI 或 GB/T 7714 期刊引文，下表列举部分代表案例：
 
 | 编号 | 轨道 | 学科 / 专题 | 报告标题 | 来源数 | 证据卡 | 查阅入口 |
 | :---: | :---: | :--- | :--- | :---: | :---: | :--- |
@@ -186,12 +186,13 @@ uv run innoresearcher run \
 | `edu_03` | 67万论文库 | 基础教育 | 基础教育阶段人工智能自适应学习与精准教学 | 175 | 325 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=edu_03#workspace) · [原始 .md](reports/edu/edu_03.md) |
 | `021` | DRB1 中文 | 教育与就业 | 人工智能与教育的双向作用：应用现状、落地场景、现实挑战与高端人才培养体系 | 273 | 433 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=21#workspace) · [原始 .md](reports/zh/021.md) |
 | `071` | DRB1 英文 | 教育与就业 | AIGC in K-12 Classrooms: A Global Case Atlas of Application Categories & Evidence | 259 | 429 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=en&sample=71#workspace) · [Raw .md](reports/en/071.md) |
+| `042` | DRB1 中文 | 体育与健身 | 中小学生每天综合体育活动2小时：现状测度、影响因素与政策落地路径 | 87 | 178 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=42#workspace) · [原始 .md](reports/zh/042.md) |
 | `014` | DRB1 中文 | 科学与技术 | 全球数学与量子计算交叉团队图谱：五维比较与未来5–10年突破潜力评估 | 369 | 738 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=14#workspace) · [原始 .md](reports/zh/014.md) |
 | `069` | DRB1 英文 | 软件开发 | Google A2A and Anthropic MCP: Layer Differences, Composition Patterns & Trade-offs | 120 | 228 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=en&sample=69#workspace) · [Raw .md](reports/en/069.md) |
 | `062` | DRB1 英文 | 科学与技术 | Scaling Trapped-Ion Quantum Computing: A Comparative Assessment | 279 | 525 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=en&sample=62#workspace) · [Raw .md](reports/en/062.md) |
-| `001` | DRB1 中文 | 金融与商业 | 中国九阶层收入与家庭财务状况：分层实证、中产口径与规模测算 | 172 | 378 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=1#workspace) · [原始 .md](reports/zh/001.md) |
+| `006` | DRB1 中文 | 金融与商业 | 全球具身智能技术路线图谱：四条范式的工程权衡与代表公司全景 | 344 | 563 | [工作台全文](https://innoresearcher-home.innospark.cn/?lang=zh&sample=6#workspace) · [原始 .md](reports/zh/006.md) |
 
-> 查看全部 **103 篇报告**：[`reports/edu/`](reports/edu/)（`edu_01.md–edu_03.md`）、[`reports/zh/`](reports/zh/)（`001.md–050.md`）、[`reports/en/`](reports/en/)（`051.md–100.md`）或网页版[全量检索目录](https://innoresearcher-home.innospark.cn/?lang=zh#reports)。
+> 查看全部 **93 篇线上公开展示报告**（**48 篇**工作台可读全文）：[在线检索目录](https://innoresearcher-home.innospark.cn/?lang=zh#reports)，或直接浏览仓库内 [`reports/edu/`](reports/edu/)（`edu_01.md–edu_03.md`）、[`reports/zh/`](reports/zh/)（`002.md–050.md`）与 [`reports/en/`](reports/en/)（`051.md–100.md`）。
 
 ---
 
@@ -210,12 +211,12 @@ InnoResearcher/
 ├── docs/                                        # GitHub Pages 中英双语交互展示站
 │   ├── index.html · styles.css · app.js         # 完整全文阅读器、引用核验器、榜单表与 SVG 数据图
 │   ├── assets/                                  # 品牌徽标与中/英双语矢量架构图
-│   └── data/                                    # 官方榜单成绩、103 篇检索索引与 9 篇完整全文数据
+│   └── data/                                    # 官方榜单成绩、93 篇公开检索索引与 48 篇交互全文数据
 ├── data/
 │   └── InnoResearcher_DeepSeek-V4.1-Flash.jsonl # DRB1 官方 100 题提交文件（17.5 MB）
 ├── reports/
 │   ├── edu/                                     # 3 篇 67 万中文教育学论文库实证报告（edu_01.md–edu_03.md）
-│   ├── zh/                                      # 50 篇独立中文 DRB1 报告（001.md–050.md）
+│   ├── zh/                                      # 49 篇独立中文 DRB1 报告（002.md–050.md）
 │   └── en/                                      # 50 篇独立英文 DRB1 报告（051.md–100.md）
 ├── pyproject.toml · .env.example                # Python 3.12+ 打包配置与密钥模板
 ├── README.md · README_zh.md                     # 中英双语仓库说明文档

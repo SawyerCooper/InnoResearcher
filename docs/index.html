@@ -6,7 +6,7 @@
   <title>InnoResearcher — #1 Open-Source Deep Research Agent on DRB1 | iAIE, ECNU</title>
   <meta name="description" content="InnoResearcher (DeepSeek-V4.1-Flash): #2 Overall & #1 Open-Source (56.79, Apache-2.0) on DeepResearch Bench (DRB1 · GPT-5.5), extended with a 670,000+ Chinese education academic papers corpus. Developed by iAIE, East China Normal University." />
   <link rel="icon" type="image/svg+xml" href="assets/innoresearcher-logo.svg" />
-  <link rel="stylesheet" href="styles.css?v=20261229v2" />
+  <link rel="stylesheet" href="styles.css?v=20261230v1" />
 </head>
 <body>
   <!-- Ambient frosted lavender cloud mesh (aligned to InnoSpark visual language) -->
@@ -53,7 +53,7 @@
         <a href="#architecture" class="nav-pill" data-section="architecture" data-i18n="nav_architecture">Architecture</a>
         <a href="#capabilities" class="nav-pill" data-section="capabilities" data-i18n="nav_capabilities">Leaderboard</a>
         <a href="#edu-showcase" class="nav-pill" data-section="edu-showcase" data-i18n="nav_edu">Edu Corpus</a>
-        <a href="#reports" class="nav-pill" data-section="reports" data-i18n="nav_reports">103 Reports</a>
+        <a href="#reports" class="nav-pill" data-section="reports" data-i18n="nav_reports">93 Reports</a>
         <a href="#ecosystem" class="nav-pill" data-section="ecosystem" data-i18n="nav_ecosystem">Ecosystem</a>
       </nav>
 
@@ -87,7 +87,7 @@
               <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                 <path d="M4 5h12M4 10h12M4 15h8" stroke-linecap="round" />
               </svg>
-              <span data-i18n="hero_cta_primary">Explore 103 Reports</span>
+              <span data-i18n="hero_cta_primary">Explore 93 Reports</span>
             </a>
             <a href="#edu-showcase" class="btn btn-ghost">
               <span data-i18n="hero_cta_edu">670k+ Edu Papers Showcase</span>
@@ -129,16 +129,17 @@
           </div>
 
           <div class="workspace-grid">
-            <!-- Left Sidebar: Curated 9 Showcase Tasks (3 Edu DB + 6 DRB1) -->
-            <aside class="ws-sidebar" aria-label="Curated Full Reports">
+            <!-- Left Sidebar: 48 Full-Text Interactive Showcase Reports (3 Edu DB + 45 DRB1) -->
+            <aside class="ws-sidebar" aria-label="Interactive Full Reports">
               <div class="ws-sidebar-head">
-                <span class="ws-sidebar-label" data-i18n="ws_sidebar_title">Curated Full Reports (9)</span>
+                <span class="ws-sidebar-label" data-i18n="ws_sidebar_title">Interactive Full Reports (48)</span>
                 <div class="ws-lang-filter" role="group" aria-label="Sample Collection Filter">
                   <button type="button" class="mini-pill active" data-sample-lang="all" data-i18n="filter_all">All</button>
                   <button type="button" class="mini-pill mini-pill-edu" data-sample-lang="edu_db" data-i18n="filter_edu">670k+ Edu</button>
                   <button type="button" class="mini-pill" data-sample-lang="en">EN</button>
                   <button type="button" class="mini-pill" data-sample-lang="zh">中文</button>
                 </div>
+                <input id="ws-sample-search" class="ws-sample-search" type="search" placeholder="Filter 48 full reports…" data-i18n-placeholder="ws_sample_search_ph" aria-label="Filter interactive full reports" />
               </div>
               <div id="ws-sample-list" class="ws-sample-list"></div>
               <div class="ws-sidebar-footer">
@@ -452,13 +453,13 @@
       </div>
     </section>
 
-    <!-- Section 5: Searchable 103-Report Corpus Explorer (100 DRB1 + 3 Edu Paper DB) -->
+    <!-- Section 5: Searchable 93-Report Public Showcase Explorer (90 DRB1 + 3 Edu Paper DB; 48 Full-Text) -->
     <section id="reports" class="section reports-section">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title" data-i18n="rep_title">All 103 Open Reports, Ready for Inspection</h2>
+          <h2 class="section-title" data-i18n="rep_title">93 Showcased Reports · 48 Full-Text Interactive</h2>
           <p class="section-subtitle" data-i18n="rep_subtitle">
-            Browse all 100 DeepResearch Bench (DRB1) English &amp; Chinese reports plus 3 vertical reports grounded in the 670,000+ Chinese education papers corpus—directly in the interactive workspace or as raw Markdown on GitHub.
+            Browse 90 curated DeepResearch Bench (DRB1) English &amp; Chinese reports plus 3 vertical reports grounded in EduPaper—48 of which can be read in full inside the interactive citation workspace, while the complete 100-task DRB1 submission remains open in JSONL.
           </p>
         </div>
 
@@ -474,10 +475,10 @@
 
             <div class="toolbar-controls">
               <div class="seg-tabs" role="group" aria-label="Filter reports by collection or language">
-                <button type="button" class="seg-tab active" data-cat-lang="all" data-i18n="rep_tab_all">All (103)</button>
+                <button type="button" class="seg-tab active" data-cat-lang="all" data-i18n="rep_tab_all">All (93)</button>
                 <button type="button" class="seg-tab seg-tab-edu" data-cat-lang="edu_db" data-i18n="rep_tab_edu">Edu DB (3)</button>
                 <button type="button" class="seg-tab" data-cat-lang="en">DRB1 EN (50)</button>
-                <button type="button" class="seg-tab" data-cat-lang="zh">DRB1 中文 (50)</button>
+                <button type="button" class="seg-tab" data-cat-lang="zh">DRB1 中文 (40)</button>
               </div>
               <select id="catalog-domain" class="domain-select" aria-label="Filter by domain">
                 <option value="all" data-i18n="rep_all_domains">All Domains</option>
@@ -486,7 +487,7 @@
           </div>
 
           <div class="explorer-count-bar">
-            <span id="catalog-count">Showing 103 of 103 reports</span>
+            <span id="catalog-count">Showing 93 of 93 reports</span>
             <a class="jsonl-chip" href="https://github.com/SawyerCooper/InnoResearcher/blob/main/data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl" target="_blank" rel="noopener noreferrer">
               <span data-i18n="rep_jsonl_link">Download / View Official DRB1 JSONL (17.5 MB) ↗</span>
             </a>
@@ -570,7 +571,7 @@
               </div>
               <div>
                 <dt data-i18n="meta_k3">License &amp; Releases</dt>
-                <dd data-i18n="meta_v3">Apache-2.0 Open-Source Engine + 100 DRB1 Reports + 3 Edu Paper DB (670k+) Reports</dd>
+                <dd data-i18n="meta_v3">Apache-2.0 Engine + 93 Showcased Reports (48 Full-Text Interactive) + 100-Task DRB1 JSONL</dd>
               </div>
               <div>
                 <dt data-i18n="meta_k4">DRB1 Submission</dt>
@@ -632,6 +633,6 @@
   <!-- Bottom-right Floating Circular Language Switcher (exact InnoSpark FAB placement) -->
   <button type="button" id="lang-fab" class="lang-fab" aria-label="Switch language" title="Switch language / 切换语言">中文</button>
 
-  <script src="app.js?v=20261229v2" defer></script>
+  <script src="app.js?v=20261230v1" defer></script>
 </body>
 </html>

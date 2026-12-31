@@ -42,7 +42,7 @@ On the official **DeepResearch Bench (DRB1 · GPT-5.5 RACE)** leaderboard, InnoR
 
 Beyond open-web benchmarks, InnoResearcher's pluggable retrieval architecture extends natively to vertical academic knowledge bases—demonstrated by our **670,000+ Chinese Education Academic Papers Corpus (`edu_paper`) Showcase**, producing three full-continuum empirical reports across Higher, Vocational, and K-12 Education with **GB/T 7714** bibliography traceability and **`1.000`** structural citation precision.
 
-This repository provides the runnable **five-stage `innoresearcher` Python engine** (`src/innoresearcher/`), the **DRB1** 100-task official submission ([`data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl`](data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl)), all **103 open Markdown reports** ([`reports/en/`](reports/en/), [`reports/zh/`](reports/zh/), and [`reports/edu/`](reports/edu/)), and the interactive **project showcase** ([innoresearcher-home.innospark.cn](https://innoresearcher-home.innospark.cn/) · [GitHub Pages Mirror](https://sawyercooper.github.io/InnoResearcher/)).
+This repository provides the runnable **five-stage `innoresearcher` Python engine** (`src/innoresearcher/`), the **DRB1** 100-task official submission ([`data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl`](data/InnoResearcher_DeepSeek-V4.1-Flash.jsonl)), standalone Markdown reports ([`reports/en/`](reports/en/), [`reports/zh/`](reports/zh/), and [`reports/edu/`](reports/edu/)), and the interactive **project showcase** ([innoresearcher-home.innospark.cn](https://innoresearcher-home.innospark.cn/) · [GitHub Pages Mirror](https://sawyercooper.github.io/InnoResearcher/) — featuring **93 publicly showcased reports**, with **48** readable in full inside the interactive citation workspace).
 
 ---
 
@@ -177,7 +177,7 @@ Across all 100 PhD-level tasks in DeepResearch Bench (`50` English + `50` Chines
 
 ## Curated Reports
 
-All **9 curated reports** (`3` 670k+ Edu Paper DB reports above + `6` cross-domain DRB1 reports below) can be read **in full with interactive `[n]` citation verification and chapter navigation** inside the [live workspace](https://innoresearcher-home.innospark.cn/#workspace), or opened directly as raw Markdown:
+**48 curated reports** (`3` EduPaper 670k+ reports + `45` cross-domain DRB1 reports spanning all major disciplines) can be read **in full with interactive `[n]` citation verification and chapter navigation** inside the [live workspace](https://innoresearcher-home.innospark.cn/#workspace), including the flagship highlights below:
 
 | ID | Track | Domain | Report Title | Sources | Cards | Links |
 | :---: | :---: | :--- | :--- | :---: | :---: | :--- |
@@ -186,12 +186,13 @@ All **9 curated reports** (`3` 670k+ Edu Paper DB reports above + `6` cross-doma
 | `edu_03` | Edu DB | K-12 Education | 基础教育阶段人工智能自适应学习与精准教学 | 175 | 325 | [Workspace](https://innoresearcher-home.innospark.cn/?lang=zh&sample=edu_03#workspace) · [Raw .md](reports/edu/edu_03.md) |
 | `071` | DRB1 EN | Education & Jobs | AIGC in K-12 Classrooms: A Global Case Atlas of Application Categories & Evidence | 259 | 429 | [Workspace](https://innoresearcher-home.innospark.cn/?lang=en&sample=71#workspace) · [Raw .md](reports/en/071.md) |
 | `021` | DRB1 ZH | Education & Jobs | 人工智能与教育的双向作用：应用现状、落地场景、现实挑战与高端人才培养体系 | 273 | 433 | [Workspace](https://innoresearcher-home.innospark.cn/?lang=zh&sample=21#workspace) · [Raw .md](reports/zh/021.md) |
+| `042` | DRB1 ZH | Sports & Fitness | 中小学生每天综合体育活动2小时：现状测度、影响因素与政策落地路径 | 87 | 178 | [Workspace](https://innoresearcher-home.innospark.cn/?lang=zh&sample=42#workspace) · [Raw .md](reports/zh/042.md) |
 | `069` | DRB1 EN | Software Development | Google A2A and Anthropic MCP: Layer Differences, Composition Patterns & Trade-offs | 120 | 228 | [Workspace](https://innoresearcher-home.innospark.cn/?lang=en&sample=69#workspace) · [Raw .md](reports/en/069.md) |
 | `014` | DRB1 ZH | Science & Technology | 全球数学与量子计算交叉团队图谱：五维比较与未来5–10年突破潜力评估 | 369 | 738 | [Workspace](https://innoresearcher-home.innospark.cn/?lang=zh&sample=14#workspace) · [Raw .md](reports/zh/014.md) |
 | `062` | DRB1 EN | Science & Technology | Scaling Trapped-Ion Quantum Computing: A Comparative Assessment | 279 | 525 | [Workspace](https://innoresearcher-home.innospark.cn/?lang=en&sample=62#workspace) · [Raw .md](reports/en/062.md) |
-| `001` | DRB1 ZH | Finance & Business | 中国九阶层收入与家庭财务状况：分层实证、中产口径与规模测算 | 172 | 378 | [Workspace](https://innoresearcher-home.innospark.cn/?lang=zh&sample=1#workspace) · [Raw .md](reports/zh/001.md) |
+| `006` | DRB1 ZH | Finance & Business | 全球具身智能技术路线图谱：四条范式的工程权衡与代表公司全景 | 344 | 563 | [Workspace](https://innoresearcher-home.innospark.cn/?lang=zh&sample=6#workspace) · [Raw .md](reports/zh/006.md) |
 
-> Browse all **103 reports** via [`reports/en/`](reports/en/) (`051.md–100.md`), [`reports/zh/`](reports/zh/) (`001.md–050.md`), [`reports/edu/`](reports/edu/) (`edu_01.md–edu_03.md`), or the searchable [103-Report Explorer](https://innoresearcher-home.innospark.cn/#reports).
+> Browse all **93 publicly showcased reports** (**48** interactive full-text) in the searchable [Online Showcase Explorer](https://innoresearcher-home.innospark.cn/#reports), or open standalone files in [`reports/en/`](reports/en/) (`051.md–100.md`), [`reports/zh/`](reports/zh/) (`002.md–050.md`), and [`reports/edu/`](reports/edu/) (`edu_01.md–edu_03.md`).
 
 ---
 
@@ -210,13 +211,13 @@ InnoResearcher/
 ├── docs/                                        # GitHub Pages interactive showcase (bilingual EN/ZH)
 │   ├── index.html · styles.css · app.js         # Full-text reader, citation inspector, leaderboard & SVG telemetry
 │   ├── assets/                                  # Brand marks & bilingual vector architecture SVGs
-│   └── data/                                    # Official scores, 103-report catalog & 9 full-text payloads
+│   └── data/                                    # Official scores, 93-report showcase catalog & 48 full-text payloads
 ├── data/
 │   └── InnoResearcher_DeepSeek-V4.1-Flash.jsonl # Official 100-task DRB1 submission file (17.5 MB)
 ├── reports/
 │   ├── edu/                                     # 3 vertical Chinese education reports (670k+ Papers DB, GB/T 7714)
 │   ├── en/                                      # 50 standalone English DRB1 Markdown reports (051.md–100.md)
-│   └── zh/                                      # 50 standalone Chinese DRB1 Markdown reports (001.md–050.md)
+│   └── zh/                                      # 49 standalone Chinese DRB1 Markdown reports (002.md–050.md)
 ├── pyproject.toml · .env.example                # Python 3.12+ packaging & credential template
 ├── README.md · README_zh.md                     # Bilingual repository documentation
 └── LICENSE                                      # Apache License 2.0
